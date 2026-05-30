@@ -31,7 +31,7 @@
   .phone {
     width: 390px;
     height: 844px;
-    background: #111;
+    background: #000;
     border-radius: 48px;
     border: 1.5px solid #2a2a2a;
     overflow: hidden;
@@ -45,7 +45,7 @@
     top: 0; left: 50%;
     transform: translateX(-50%);
     width: 120px; height: 34px;
-    background: #111;
+    background: #000;
     border-radius: 0 0 20px 20px;
     z-index: 100;
   }
@@ -124,8 +124,8 @@
   .nav-item:hover { opacity: 0.8; }
   .nav-icon { color: #3a3a3a; transition: color 0.15s; }
   .nav-label { font-size: 10px; color: #3a3a3a; font-weight: 500; transition: color 0.15s; }
-  .nav-item.active .nav-icon { color: #5B9CF6; }
-  .nav-item.active .nav-label { color: #5B9CF6; }
+  .nav-item.active .nav-icon { color: #00C9A7; }
+  .nav-item.active .nav-label { color: #00C9A7; }
 
   .nav-ai-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 4px; margin-top: -16px; }
   .nav-ai {
@@ -150,21 +150,21 @@
     padding: 0 22px; margin-bottom: 10px; margin-top: 6px;
   }
   .sec-title { font-size: 14px; font-weight: 500; color: #fff; }
-  .sec-link { font-size: 12px; color: #5B9CF6; cursor: pointer; }
+  .sec-link { font-size: 12px; color: #00C9A7; cursor: pointer; }
   .sec-link:hover { opacity: 0.8; }
 
   /* ── Cards ── */
   .card {
     margin: 0 16px 12px;
-    background: #181818;
-    border: 0.5px solid #272727;
+    background: #161616;
+    border: 0.5px solid #2a2a2a;
     border-radius: 20px;
     padding: 18px 20px;
   }
   .card-sm {
     margin: 0 16px 10px;
-    background: #181818;
-    border: 0.5px solid #272727;
+    background: #161616;
+    border: 0.5px solid #2a2a2a;
     border-radius: 16px;
     padding: 14px 16px;
   }
@@ -188,23 +188,27 @@
 
   /* ── Period toggle ── */
   .period-row {
-    display: flex; gap: 7px; padding: 0 16px; margin-bottom: 14px;
+    display: flex; gap: 5px; margin: 14px 0 16px;
     overflow-x: auto;
   }
   .period-row::-webkit-scrollbar { display: none; }
   .period-btn {
     flex-shrink: 0;
-    padding: 6px 15px; border-radius: 99px;
-    border: 0.5px solid #272727;
+    padding: 5px 11px; border-radius: 99px;
+    border: 0.5px solid #2a2a2a;
     background: transparent; color: #555;
-    font-size: 12px; font-weight: 500;
+    font-size: 11px; font-weight: 500;
     cursor: pointer; transition: all 0.15s;
     font-family: inherit;
   }
   .period-btn:hover { border-color: #3a3a3a; color: #888; }
   .period-btn.sel {
-    background: #0D2349; border-color: #2E5FCC; color: #7BAEFF;
+    background: #002A20; border-color: #00956E; color: #00C9A7;
   }
+  .period-btn.more {
+    border-style: dashed; color: #444;
+  }
+  .period-btn.more:hover { color: #00C9A7; border-color: #00956E; }
 
   /* ── Attention banner ── */
   .attention {
@@ -272,8 +276,8 @@
   /* ── Goal cards (home strip) ── */
   .goal-strip {
     margin: 0 16px 10px;
-    background: #181818;
-    border: 0.5px solid #272727;
+    background: #161616;
+    border: 0.5px solid #2a2a2a;
     border-radius: 16px;
     padding: 14px 16px;
     cursor: pointer;
@@ -282,7 +286,7 @@
   .goal-strip:hover { background: #1e1e1e; }
   .gs-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
   .gs-name { font-size: 13px; font-weight: 500; color: #ddd; }
-  .gs-pct { font-size: 13px; font-weight: 600; color: #5B9CF6; }
+  .gs-pct { font-size: 13px; font-weight: 600; color: #00C9A7; }
   .gs-bar { height: 5px; background: #222; border-radius: 99px; overflow: hidden; margin-bottom: 7px; }
   .gs-fill { height: 100%; border-radius: 99px; }
   .gs-meta { display: flex; justify-content: space-between; font-size: 11px; color: #444; }
@@ -290,8 +294,8 @@
   /* ── Holding rows ── */
   .holding {
     margin: 0 16px 9px;
-    background: #181818;
-    border: 0.5px solid #272727;
+    background: #161616;
+    border: 0.5px solid #2a2a2a;
     border-radius: 16px;
     padding: 14px 16px;
     display: flex; align-items: center; gap: 13px;
@@ -316,20 +320,20 @@
   /* ── Portfolio tab ── */
   .port-summary {
     margin: 0 16px 14px;
-    background: #0A1829;
-    border: 0.5px solid #1A3A6E;
+    background: #091A14;
+    border: 0.5px solid #00503A;
     border-radius: 18px;
     padding: 18px 20px;
   }
-  .ps-label { font-size: 12px; color: #4477AA; margin-bottom: 4px; }
+  .ps-label { font-size: 12px; color: #2A8A70; margin-bottom: 4px; }
   .ps-val { font-size: 30px; font-weight: 600; color: #fff; letter-spacing: -0.5px; margin-bottom: 4px; }
   .ps-xirr { font-size: 13px; color: #4CD964; }
-  .ps-pl { font-size: 12px; color: #5577AA; margin-top: 2px; }
+  .ps-pl { font-size: 12px; color: #2A8A70; margin-top: 2px; }
 
   .fund-card {
     margin: 0 16px 9px;
-    background: #181818;
-    border: 0.5px solid #272727;
+    background: #161616;
+    border: 0.5px solid #2a2a2a;
     border-radius: 16px;
     padding: 14px 16px;
     cursor: pointer; transition: background 0.15s;
@@ -342,13 +346,13 @@
   .fund-ret { font-size: 12px; color: #4CD964; text-align: right; margin-top: 2px; }
   .fund-ret.neg { color: #FF6060; }
   .fund-bar { height: 3px; background: #222; border-radius: 99px; overflow: hidden; }
-  .fund-bar-fill { height: 100%; border-radius: 99px; background: #2E5FCC; }
+  .fund-bar-fill { height: 100%; border-radius: 99px; background: #00C9A7; }
 
   /* ── Goals tab ── */
   .goal-detail {
     margin: 0 16px 12px;
-    background: #181818;
-    border: 0.5px solid #272727;
+    background: #161616;
+    border: 0.5px solid #2a2a2a;
     border-radius: 20px;
     padding: 18px;
     cursor: pointer; transition: background 0.15s;
@@ -390,23 +394,23 @@
   /* ── AI nudge ── */
   .ai-nudge {
     margin: 0 16px 12px;
-    background: linear-gradient(135deg, #0D1829, #130D29);
-    border: 0.5px solid #1E2E4A;
+    background: #0A1A14;
+    border: 0.5px solid #00503A;
     border-radius: 16px;
     padding: 14px 16px;
     display: flex; align-items: center; gap: 12px;
     cursor: pointer; transition: background 0.15s;
   }
-  .ai-nudge:hover { background: linear-gradient(135deg, #111e33, #180d33); }
+  .ai-nudge:hover { background: #0D2018; }
   .ai-badge {
     width: 36px; height: 36px; border-radius: 11px;
-    background: linear-gradient(135deg, #2E5FCC, #7B4FD8);
+    background: linear-gradient(135deg, #00956E, #7B4FD8);
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
   }
-  .ai-text { flex: 1; font-size: 12px; color: #6688BB; line-height: 1.4; }
-  .ai-text strong { color: #7BAEFF; display: block; font-size: 13px; margin-bottom: 1px; }
-  .ai-arrow { color: #3a4a6a; font-size: 16px; }
+  .ai-text { flex: 1; font-size: 12px; color: #2A8A70; line-height: 1.4; }
+  .ai-text strong { color: #00C9A7; display: block; font-size: 13px; margin-bottom: 1px; }
+  .ai-arrow { color: #2A5A50; font-size: 16px; }
 
   /* ── Divider ── */
   .divider { height: 0.5px; background: #1a1a1a; margin: 6px 16px 14px; }
@@ -454,25 +458,42 @@
 
     <div class="scroll">
       <!-- Header -->
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 22px 14px;">
-        <div>
-          <div style="font-size:13px;color:#444;">Good morning 👋</div>
-          <div style="font-size:17px;font-weight:600;color:#fff;margin-top:2px;">Nikhil</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 22px 16px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div>
+            <div style="font-size:26px;font-weight:700;color:#fff;letter-spacing:-0.3px;line-height:1.1;">Hi, Nikhil</div>
+          </div>
+          <svg onclick="toggleHide()" style="cursor:pointer;flex-shrink:0;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
-          <button onclick="showToast('Go Pro — unlock advanced analytics')" style="background:linear-gradient(135deg,#B8922A,#E8C060);color:#1a0e00;font-size:11px;font-weight:700;padding:6px 12px;border-radius:99px;border:none;cursor:pointer;font-family:inherit;">✦ Go Pro</button>
-          <div style="width:34px;height:34px;background:#0D1829;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#5B9CF6;font-size:13px;font-weight:700;cursor:pointer;" onclick="showToast('Profile settings')">N</div>
+          <button onclick="showToast('Go Pro — unlock advanced analytics')" style="background:linear-gradient(135deg,#B8922A,#E8C060);color:#1a0e00;font-size:11px;font-weight:700;padding:6px 12px;border-radius:99px;border:none;cursor:pointer;font-family:inherit;">♛ Go Pro</button>
+          <div style="width:34px;height:34px;background:#1A1040;border:0.5px solid #3A2080;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#9B80FF;font-size:13px;font-weight:700;cursor:pointer;" onclick="showToast('Profile settings')">N</div>
         </div>
       </div>
 
       <!-- Net worth card -->
       <div class="card">
         <div class="nw-label">Your net worth</div>
-        <div class="nw-value" id="nw-val">₹12,45,316</div>
-        <div class="nw-change up" id="nw-chg">
-          <svg id="nw-arrow" width="10" height="10" viewBox="0 0 10 10"><polygon points="5,1 9,9 1,9" fill="#4CD964"/></svg>
-          <span id="nw-chg-text">+₹18,420 this month &nbsp;+1.5%</span>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-bottom:2px;">
+          <div class="nw-value" id="nw-val" style="margin-bottom:0;">₹12,45,316</div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-bottom:4px;flex-shrink:0;text-align:right;">
+            <div id="nw-pct" style="font-size:12px;font-weight:500;background:#0D2A14;color:#4CD964;padding:3px 9px;border-radius:99px;white-space:nowrap;">+1.5%</div>
+            <div id="nw-abs" style="font-size:13px;font-weight:500;color:#4CD964;white-space:nowrap;">+₹18,420</div>
+          </div>
         </div>
+
+        <!-- Period toggle — inside card -->
+        <div class="period-row">
+          <button class="period-btn" onclick="setPeriod(this,'down','−₹9,200','−0.74%')">1D</button>
+          <button class="period-btn" onclick="setPeriod(this,'up','+₹6,100','+0.5%')">1W</button>
+          <button class="period-btn sel" onclick="setPeriod(this,'up','+₹18,420','+1.5%')">1M</button>
+          <button class="period-btn" onclick="setPeriod(this,'up','+₹62,800','+5.3%')">3M</button>
+          <button class="period-btn" onclick="setPeriod(this,'up','+₹98,400','+8.6%')">6M</button>
+          <button class="period-btn" onclick="setPeriod(this,'up','+₹1,82,400','+17.2%')">1Y</button>
+          <button class="period-btn" onclick="setPeriod(this,'up','+₹4,45,316','+55.7%')">Full</button>
+          <button class="period-btn more" onclick="showDatePicker()">More ›</button>
+        </div>
+
         <div class="nw-split">
           <div class="nw-col">
             <div class="nw-col-label">Assets</div>
@@ -483,16 +504,6 @@
             <div class="nw-col-val red">−₹3,74,684</div>
           </div>
         </div>
-      </div>
-
-      <!-- Period toggle -->
-      <div class="period-row">
-        <button class="period-btn" onclick="setPeriod(this,'down','−₹9,200 today','−0.74%')">1D</button>
-        <button class="period-btn" onclick="setPeriod(this,'up','+₹6,100 this week','+0.5%')">1W</button>
-        <button class="period-btn sel" onclick="setPeriod(this,'up','+₹18,420 this month','+1.5%')">1M</button>
-        <button class="period-btn" onclick="setPeriod(this,'up','+₹62,800 in 3 months','+5.3%')">3M</button>
-        <button class="period-btn" onclick="setPeriod(this,'up','+₹1,82,400 this year','+17.2%')">1Y</button>
-        <button class="period-btn" onclick="setPeriod(this,'up','+₹4,45,316 all time','+55.7%')">All</button>
       </div>
 
       <!-- AI nudge -->
@@ -523,7 +534,7 @@
       <div class="sec-row"><span class="sec-title">Asset allocation</span><span class="sec-link" onclick="showToast('Full allocation breakdown')">Details →</span></div>
       <div class="card" style="padding:16px 18px;">
         <div class="alloc-bar">
-          <div class="alloc-seg" style="width:52%;background:#3B7DD8;" onclick="showToast('Mutual funds — 52% · ₹8,42,200')"></div>
+          <div class="alloc-seg" style="width:52%;background:#00C9A7;" onclick="showToast('Mutual funds — 52% · ₹8,42,200')"></div>
           <div class="alloc-seg" style="width:18%;background:#4CD964;" onclick="showToast('Indian equity — 18% · ₹2,91,800')"></div>
           <div class="alloc-seg" style="width:14%;background:#C8A060;" onclick="showToast('Fixed deposits — 14% · ₹2,26,800')"></div>
           <div class="alloc-seg" style="width:9%;background:#9B6BCC;"  onclick="showToast('International stocks — 9% · ₹1,29,400')"></div>
@@ -531,7 +542,7 @@
           <div class="alloc-seg" style="width:2%;background:#3a3a3a;"  onclick="showToast('Cash — 2% · ₹48,800')"></div>
         </div>
         <div class="alloc-legend">
-          <div class="leg-item"><div class="leg-dot" style="background:#3B7DD8;"></div><span class="leg-label">Mutual funds</span><span class="leg-val">52%</span></div>
+          <div class="leg-item"><div class="leg-dot" style="background:#00C9A7;"></div><span class="leg-label">Mutual funds</span><span class="leg-val">52%</span></div>
           <div class="leg-item"><div class="leg-dot" style="background:#4CD964;"></div><span class="leg-label">Equity</span><span class="leg-val">18%</span></div>
           <div class="leg-item"><div class="leg-dot" style="background:#C8A060;"></div><span class="leg-label">Fixed deposits</span><span class="leg-val">14%</span></div>
           <div class="leg-item"><div class="leg-dot" style="background:#9B6BCC;"></div><span class="leg-label">International</span><span class="leg-val">9%</span></div>
@@ -558,7 +569,7 @@
       <div class="sec-row"><span class="sec-title">Goals</span><span class="sec-link" onclick="switchTab('goals')">See all →</span></div>
       <div class="goal-strip" onclick="switchTab('goals')">
         <div class="gs-header"><span class="gs-name">🏠 Buy a house</span><span class="gs-pct">34%</span></div>
-        <div class="gs-bar"><div class="gs-fill" style="width:34%;background:#3B7DD8;"></div></div>
+        <div class="gs-bar"><div class="gs-fill" style="width:34%;background:#00C9A7;"></div></div>
         <div class="gs-meta"><span>₹6,80,000 saved</span><span>Target ₹20L · Dec 2029</span></div>
       </div>
       <div class="goal-strip" onclick="switchTab('goals')">
@@ -575,7 +586,7 @@
       <!-- Holdings -->
       <div class="sec-row" style="margin-top:4px;"><span class="sec-title">Holdings</span><span class="sec-link" onclick="switchTab('portfolio')">See all →</span></div>
       <div class="holding" onclick="switchTab('portfolio')">
-        <div class="h-icon" style="background:#0A1829;">📊</div>
+        <div class="h-icon" style="background:#091A14;">📊</div>
         <div class="h-info"><div class="h-name">Mutual funds</div><div class="h-sub">8 funds · SIP ₹12,000/mo</div></div>
         <div class="h-right"><span class="h-val">₹8,42,200</span><span class="h-ret pos">↑ +17.4% XIRR</span></div>
       </div>
@@ -623,7 +634,7 @@
     </div>
   </div>
 
-  <!-- ════════════════ PORTFOLIO TAB ════════════════ -->
+  <!-- ════════════════ GROW TAB (SIP Starter) ════════════════ -->
   <div class="tab" id="tab-portfolio">
     <div class="status-bar">
       <span>9:41</span>
@@ -633,88 +644,170 @@
       </div>
     </div>
     <div class="scroll">
+
+      <!-- Page header -->
       <div class="page-header">
-        <div class="page-title">Portfolio</div>
-        <div class="page-sub">All investments consolidated</div>
+        <div class="page-title">Your investments</div>
+        <div class="page-sub">Here's how your money is doing</div>
       </div>
 
-      <div class="port-summary">
-        <div class="ps-label">Total invested value</div>
-        <div class="ps-val">₹13,71,200</div>
-        <div class="ps-xirr">↑ Overall XIRR: +15.8%</div>
-        <div class="ps-pl">Unrealised P&amp;L: +₹2,49,800 · Invested ₹11,21,400</div>
+      <!-- Milestone badge -->
+      <div style="margin:0 16px 14px;background:linear-gradient(135deg,#0A2A1A,#0A1A2A);border:0.5px solid #00503A;border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;" onclick="showToast('You crossed ₹5 lakh! Keep going — ₹10 lakh is next.')">
+        <div style="font-size:28px;line-height:1;">🏆</div>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:#00C9A7;margin-bottom:2px;">You've crossed ₹5 lakh!</div>
+          <div style="font-size:12px;color:#2A8A70;line-height:1.4;">Your money crossed a big milestone. ₹10 lakh is next — keep your SIPs running.</div>
+        </div>
       </div>
 
-      <div class="sec-row"><span class="sec-title">Mutual funds</span><span class="sec-link" onclick="showToast('All 8 funds')">8 funds →</span></div>
-      <div class="fund-card">
-        <div class="fund-row">
-          <div><div class="fund-name">Mirae Asset Large Cap</div><div class="fund-type">Large cap · Direct Growth · SIP ₹4,000/mo</div></div>
-          <div><div class="fund-val">₹2,14,320</div><div class="fund-ret">+21.4%</div></div>
+      <!-- Plain-language summary card -->
+      <div class="card" style="padding:20px;">
+        <div style="font-size:12px;color:#444;margin-bottom:12px;">What's happened to your money</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <div>
+            <div style="font-size:11px;color:#444;margin-bottom:3px;">You put in</div>
+            <div style="font-size:22px;font-weight:600;color:#fff;">₹6,20,000</div>
+          </div>
+          <div style="font-size:24px;color:#2a2a2a;">→</div>
+          <div style="text-align:right;">
+            <div style="font-size:11px;color:#444;margin-bottom:3px;">It's now worth</div>
+            <div style="font-size:22px;font-weight:600;color:#00C9A7;">₹8,42,200</div>
+          </div>
         </div>
-        <div class="fund-bar"><div class="fund-bar-fill" style="width:25%;"></div></div>
-      </div>
-      <div class="fund-card">
-        <div class="fund-row">
-          <div><div class="fund-name">Parag Parikh Flexi Cap</div><div class="fund-type">Flexi cap · Direct Growth · SIP ₹3,000/mo</div></div>
-          <div><div class="fund-val">₹1,87,440</div><div class="fund-ret">+19.2%</div></div>
+        <!-- Invested vs current bar -->
+        <div style="height:8px;background:#1e1e1e;border-radius:99px;overflow:hidden;margin-bottom:8px;">
+          <div style="height:100%;width:74%;background:#00C9A7;border-radius:99px;"></div>
         </div>
-        <div class="fund-bar"><div class="fund-bar-fill" style="width:22%;background:#9B6BCC;"></div></div>
-      </div>
-      <div class="fund-card">
-        <div class="fund-row">
-          <div><div class="fund-name">SBI Small Cap</div><div class="fund-type">Small cap · Direct Growth · SIP ₹2,000/mo</div></div>
-          <div><div class="fund-val">₹1,42,800</div><div class="fund-ret">+28.6%</div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#444;margin-bottom:16px;">
+          <span>Invested ₹6.2L</span><span>Current ₹8.42L</span>
         </div>
-        <div class="fund-bar"><div class="fund-bar-fill" style="width:17%;background:#4CD964;"></div></div>
-      </div>
-      <div class="fund-card">
-        <div class="fund-row">
-          <div><div class="fund-name">HDFC Balanced Advantage</div><div class="fund-type">Dynamic asset alloc · SIP ₹2,000/mo</div></div>
-          <div><div class="fund-val">₹98,600</div><div class="fund-ret">+11.3%</div></div>
+        <!-- XIRR plain language -->
+        <div style="background:#091A14;border:0.5px solid #00503A;border-radius:12px;padding:12px 14px;">
+          <div style="font-size:12px;color:#2A8A70;margin-bottom:4px;">What does 17.4% XIRR mean?</div>
+          <div style="font-size:13px;color:#ccc;line-height:1.5;">For every ₹100 you invested, you're earning ₹17 extra every year. That's <span style="color:#00C9A7;font-weight:500;">2.4× better than a typical FD.</span></div>
         </div>
-        <div class="fund-bar"><div class="fund-bar-fill" style="width:12%;background:#C8A060;"></div></div>
       </div>
-      <div class="card-sm" style="text-align:center;cursor:pointer;color:#444;font-size:13px;" onclick="showToast('Showing all 8 funds…')">+ Show 4 more funds</div>
 
-      <div class="sec-row" style="margin-top:8px;"><span class="sec-title">Indian stocks</span><span class="sec-link" onclick="showToast('All 14 holdings')">14 stocks →</span></div>
-      <div class="fund-card">
-        <div class="fund-row">
-          <div><div class="fund-name">Reliance Industries</div><div class="fund-type">NSE · 12 shares · Avg ₹2,640</div></div>
-          <div><div class="fund-val">₹38,400</div><div class="fund-ret">+14.2%</div></div>
+      <!-- Market dip nudge -->
+      <div style="margin:0 16px 12px;background:#1A1200;border:0.5px solid #3A2A00;border-radius:16px;padding:14px 16px;cursor:pointer;" onclick="showToast('Markets went down this week — this is completely normal. SIPs actually buy more units when prices drop.')">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <div style="width:6px;height:6px;border-radius:50%;background:#E8A020;"></div>
+          <div style="font-size:13px;font-weight:500;color:#E8C060;">Markets dipped 2.1% this week</div>
         </div>
+        <div style="font-size:12px;color:#7a6020;line-height:1.5;">This is completely normal. Your SIP is actually buying more units at lower prices right now — that's a good thing. <span style="color:#E8C060;">Learn why →</span></div>
       </div>
-      <div class="fund-card">
-        <div class="fund-row">
-          <div><div class="fund-name">HDFC Bank</div><div class="fund-type">NSE · 25 shares · Avg ₹1,848</div></div>
-          <div><div class="fund-val">₹44,250</div><div class="fund-ret neg">−2.1%</div></div>
-        </div>
-      </div>
-      <div class="fund-card">
-        <div class="fund-row">
-          <div><div class="fund-name">Infosys</div><div class="fund-type">NSE · 8 shares · Avg ₹2,620</div></div>
-          <div><div class="fund-val">₹22,640</div><div class="fund-ret">+7.8%</div></div>
-        </div>
-      </div>
-      <div class="card-sm" style="text-align:center;cursor:pointer;color:#444;font-size:13px;" onclick="showToast('Showing all 14 stocks…')">+ Show 11 more stocks</div>
 
-      <div class="sec-row" style="margin-top:8px;"><span class="sec-title">Fixed deposits</span><span class="sec-link" onclick="showToast('3 FDs')">3 FDs →</span></div>
-      <div class="fund-card">
-        <div class="fund-row">
-          <div><div class="fund-name">SBI FD ···4821</div><div class="fund-type">Matures Jun 2025 · 7.2% p.a.</div></div>
-          <div><div class="fund-val">₹1,00,000</div><div class="fund-ret">+₹14,400 earned</div></div>
+      <!-- SIP summary -->
+      <div class="sec-row"><span class="sec-title">Your SIPs</span><span class="sec-link" onclick="showToast('Manage SIP dates and amounts')">Manage →</span></div>
+      <div class="card" style="padding:16px 18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <div>
+            <div style="font-size:12px;color:#444;margin-bottom:3px;">Monthly SIP total</div>
+            <div style="font-size:20px;font-weight:600;color:#fff;">₹12,000 / mo</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:12px;color:#444;margin-bottom:3px;">Next SIP</div>
+            <div style="font-size:14px;font-weight:500;color:#E8C060;">Jun 5</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#111;border-radius:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:8px;height:8px;border-radius:50%;background:#00C9A7;"></div>
+              <span style="font-size:13px;color:#ccc;">Mirae Asset Large Cap</span>
+            </div>
+            <span style="font-size:13px;font-weight:500;color:#fff;">₹4,000</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#111;border-radius:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:8px;height:8px;border-radius:50%;background:#9B6BCC;"></div>
+              <span style="font-size:13px;color:#ccc;">Parag Parikh Flexi Cap</span>
+            </div>
+            <span style="font-size:13px;font-weight:500;color:#fff;">₹3,000</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#111;border-radius:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:8px;height:8px;border-radius:50%;background:#4CD964;"></div>
+              <span style="font-size:13px;color:#ccc;">SBI Small Cap</span>
+            </div>
+            <span style="font-size:13px;font-weight:500;color:#fff;">₹2,000</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#111;border-radius:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="width:8px;height:8px;border-radius:50%;background:#C8A060;"></div>
+              <span style="font-size:13px;color:#ccc;">HDFC Balanced Advantage</span>
+            </div>
+            <span style="font-size:13px;font-weight:500;color:#fff;">₹3,000</span>
+          </div>
         </div>
       </div>
-      <div class="fund-card">
-        <div class="fund-row">
-          <div><div class="fund-name">HDFC FD ···2204</div><div class="fund-type">Matures Dec 2025 · 7.5% p.a.</div></div>
-          <div><div class="fund-val">₹1,26,800</div><div class="fund-ret">+₹9,510 earned</div></div>
+
+      <!-- Fund performance — simplified, no jargon -->
+      <div class="sec-row" style="margin-top:4px;"><span class="sec-title">How each fund is doing</span></div>
+      <div class="fund-card" onclick="showToast('Mirae Asset Large Cap — you earned ₹54,320 extra on this fund')">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div>
+            <div class="fund-name">Mirae Asset Large Cap</div>
+            <div class="fund-type">Large companies — steady growth</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:14px;font-weight:500;color:#00C9A7;">+₹54,320</div>
+            <div style="font-size:11px;color:#2A8A70;margin-top:2px;">earning 21.4%/yr</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;height:4px;background:#1e1e1e;border-radius:99px;overflow:hidden;"><div style="height:100%;width:70%;background:#00C9A7;border-radius:99px;"></div></div>
+          <span style="font-size:11px;color:#444;">₹2.14L now</span>
         </div>
       </div>
+      <div class="fund-card" onclick="showToast('Parag Parikh Flexi Cap — global + Indian stocks mix. Down this week but doing well overall.')">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div>
+            <div class="fund-name">Parag Parikh Flexi Cap</div>
+            <div class="fund-type">Mix of Indian + global companies</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:14px;font-weight:500;color:#00C9A7;">+₹37,440</div>
+            <div style="font-size:11px;color:#2A8A70;margin-top:2px;">earning 19.2%/yr</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;height:4px;background:#1e1e1e;border-radius:99px;overflow:hidden;"><div style="height:100%;width:60%;background:#9B6BCC;border-radius:99px;"></div></div>
+          <span style="font-size:11px;color:#444;">₹1.87L now</span>
+        </div>
+      </div>
+      <div class="fund-card" onclick="showToast('SBI Small Cap — higher risk, higher reward. Can drop more in bad markets too.')">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div>
+            <div class="fund-name">SBI Small Cap</div>
+            <div style="font-size:11px;color:#FF8888;">Higher risk — bigger ups and downs</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:14px;font-weight:500;color:#00C9A7;">+₹32,800</div>
+            <div style="font-size:11px;color:#2A8A70;margin-top:2px;">earning 28.6%/yr</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;height:4px;background:#1e1e1e;border-radius:99px;overflow:hidden;"><div style="height:100%;width:55%;background:#4CD964;border-radius:99px;"></div></div>
+          <span style="font-size:11px;color:#444;">₹1.43L now</span>
+        </div>
+      </div>
+
+      <!-- Next milestone -->
+      <div style="margin:4px 16px 12px;background:#161616;border:0.5px dashed #2a2a2a;border-radius:16px;padding:16px;text-align:center;">
+        <div style="font-size:12px;color:#444;margin-bottom:6px;">Next milestone</div>
+        <div style="font-size:18px;font-weight:600;color:#fff;margin-bottom:4px;">₹10,00,000</div>
+        <div style="height:6px;background:#1e1e1e;border-radius:99px;overflow:hidden;margin:8px 0;">
+          <div style="height:100%;width:84%;background:linear-gradient(90deg,#00C9A7,#00956E);border-radius:99px;"></div>
+        </div>
+        <div style="font-size:12px;color:#2A8A70;">₹8.42L of ₹10L · 84% there · ~6 months at current SIP</div>
+      </div>
+
       <div style="height:8px;"></div>
     </div>
   </div>
 
-  <!-- ════════════════ GOALS TAB ════════════════ -->
+  <!-- ════════════════ PLAN TAB (Disciplined Planner) ════════════════ -->
   <div class="tab" id="tab-goals">
     <div class="status-bar">
       <span>9:41</span>
@@ -724,69 +817,175 @@
       </div>
     </div>
     <div class="scroll">
+
       <div class="page-header">
-        <div class="page-title">Goals</div>
-        <div class="page-sub">₹10,40,000 saved across 3 goals</div>
+        <div class="page-title">Plan</div>
+        <div class="page-sub">Your financial future, mapped out</div>
       </div>
 
-      <div class="goal-detail" onclick="showToast('House goal — tap to edit or add funds')">
-        <div class="gd-head">
-          <div class="gd-icon" style="background:#081529;">🏠</div>
+      <!-- Retirement projection — hero insight -->
+      <div style="margin:0 16px 14px;background:#091A14;border:0.5px solid #00503A;border-radius:20px;padding:18px 20px;cursor:pointer;" onclick="showToast('Retirement projection — based on current SIPs and 12% growth assumption')">
+        <div style="font-size:11px;color:#2A8A70;margin-bottom:6px;letter-spacing:0.04em;">RETIREMENT PROJECTION</div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px;">
           <div>
-            <div class="gd-title">Buy a house</div>
-            <div class="gd-target">Target ₹20,00,000 · December 2029</div>
+            <div style="font-size:28px;font-weight:600;color:#fff;letter-spacing:-0.5px;">₹2.4 Crore</div>
+            <div style="font-size:12px;color:#2A8A70;margin-top:3px;">estimated by age 60 · 2051</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:11px;color:#444;margin-bottom:2px;">On track?</div>
+            <div style="font-size:13px;font-weight:500;color:#00C9A7;">Yes ✓</div>
           </div>
         </div>
-        <div class="gd-bar"><div class="gd-fill" style="width:34%;background:#3B7DD8;"></div></div>
-        <div style="display:flex;justify-content:space-between;font-size:11px;color:#444;margin-bottom:14px;margin-top:-6px;">
-          <span>₹6,80,000 saved</span><span>34% · on track</span>
+        <div style="height:6px;background:#0D2A1E;border-radius:99px;overflow:hidden;margin-bottom:8px;">
+          <div style="height:100%;width:22%;background:#00C9A7;border-radius:99px;"></div>
         </div>
-        <div class="gd-stats">
-          <div class="gd-stat"><div class="gd-stat-lbl">Saved</div><div class="gd-stat-val">₹6.8L</div></div>
-          <div class="gd-stat"><div class="gd-stat-lbl">Remaining</div><div class="gd-stat-val">₹13.2L</div></div>
-          <div class="gd-stat"><div class="gd-stat-lbl">Monthly SIP</div><div class="gd-stat-val">₹8,000</div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#444;">
+          <span>Today · ₹12.45L</span><span>2051 · ₹2.4Cr projected</span>
+        </div>
+        <div style="margin-top:12px;padding-top:12px;border-top:0.5px solid #0D3A24;font-size:12px;color:#2A8A70;">Increase SIP by ₹2,000/mo to retire 3 years earlier →</div>
+      </div>
+
+      <!-- Annual review alert -->
+      <div style="margin:0 16px 12px;background:#1A1200;border:0.5px solid #3A2A00;border-radius:14px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;" onclick="showToast('Annual review — check if your goals and risk profile still match your life situation')">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:#E8C060;animation:pulse 2s infinite;"></div>
+          <div>
+            <div style="font-size:13px;font-weight:500;color:#E8C060;">Annual review due</div>
+            <div style="font-size:11px;color:#7a6020;">Last reviewed Jun 2024 · Check if goals still fit</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#E8C060;font-weight:500;">Review →</div>
+      </div>
+
+      <!-- Tax efficiency card -->
+      <div class="sec-row"><span class="sec-title">Tax efficiency</span><span class="sec-link" onclick="showToast('Full tax planning view')">Details →</span></div>
+      <div class="card" style="padding:16px 18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <div>
+            <div style="font-size:12px;color:#444;margin-bottom:3px;">80C used this year</div>
+            <div style="font-size:18px;font-weight:600;color:#fff;">₹1,20,000 <span style="font-size:13px;color:#444;font-weight:400;">of ₹1,50,000</span></div>
+          </div>
+          <div style="background:#0D2A1E;border:0.5px solid #00503A;padding:5px 10px;border-radius:99px;">
+            <span style="font-size:12px;color:#00C9A7;font-weight:500;">Save ₹9,360 →</span>
+          </div>
+        </div>
+        <div style="height:6px;background:#1e1e1e;border-radius:99px;overflow:hidden;margin-bottom:10px;">
+          <div style="height:100%;width:80%;background:#00C9A7;border-radius:99px;"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:7px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;">
+            <span style="color:#555;">ELSS funds (SIP)</span><span style="color:#ccc;">₹72,000</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;">
+            <span style="color:#555;">PPF</span><span style="color:#ccc;">₹48,000</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;padding-top:6px;border-top:0.5px solid #1e1e1e;">
+            <span style="color:#E8C060;">₹30,000 more to save ₹9,360 in tax</span>
+            <span style="color:#E8C060;font-weight:500;">Add ELSS →</span>
+          </div>
         </div>
       </div>
 
-      <div class="goal-detail" onclick="showToast('Education goal — 23 years to go. Increase SIP?')">
+      <!-- Goals with linked investments -->
+      <div class="sec-row"><span class="sec-title">Goals</span><span class="sec-link" onclick="showToast('Add a new goal')">+ Add →</span></div>
+
+      <div class="goal-detail" onclick="showToast('House goal · Linked: Mirae Asset Large Cap + SBI Equity Hybrid · ₹8,000/mo SIP')">
+        <div class="gd-head">
+          <div class="gd-icon" style="background:#081215;">🏠</div>
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div class="gd-title">Buy a house</div>
+              <div style="font-size:12px;font-weight:600;color:#00C9A7;background:#091A14;padding:3px 8px;border-radius:99px;">On track</div>
+            </div>
+            <div class="gd-target">Target ₹20L · Dec 2029</div>
+          </div>
+        </div>
+        <div class="gd-bar"><div class="gd-fill" style="width:34%;background:#00C9A7;"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#444;margin-bottom:12px;margin-top:-4px;">
+          <span>₹6,80,000 saved · 34%</span><span>₹13.2L remaining</span>
+        </div>
+        <div class="gd-stats">
+          <div class="gd-stat"><div class="gd-stat-lbl">Monthly SIP</div><div class="gd-stat-val">₹8,000</div></div>
+          <div class="gd-stat"><div class="gd-stat-lbl">Linked funds</div><div class="gd-stat-val">2 funds</div></div>
+          <div class="gd-stat"><div class="gd-stat-lbl">Years left</div><div class="gd-stat-val">3.5 yrs</div></div>
+        </div>
+      </div>
+
+      <div class="goal-detail" onclick="showToast('Education goal · Behind — needs ₹3,000 more/mo to stay on track for 2035')">
         <div class="gd-head">
           <div class="gd-icon" style="background:#130C22;">🎓</div>
-          <div>
-            <div class="gd-title">Child's education</div>
-            <div class="gd-target">Target ₹10,00,000 · 2035</div>
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div class="gd-title">Child's education</div>
+              <div style="font-size:12px;font-weight:600;color:#FF8888;background:#1E0D0D;padding:3px 8px;border-radius:99px;">Needs attention</div>
+            </div>
+            <div class="gd-target">Target ₹10L · 2035</div>
           </div>
         </div>
         <div class="gd-bar"><div class="gd-fill" style="width:12%;background:#9B6BCC;"></div></div>
-        <div style="display:flex;justify-content:space-between;font-size:11px;color:#444;margin-bottom:14px;margin-top:-6px;">
-          <span>₹1,20,000 saved</span><span>12% · needs attention</span>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#444;margin-bottom:12px;margin-top:-4px;">
+          <span>₹1,20,000 saved · 12%</span><span>Increase SIP by ₹3,000/mo →</span>
         </div>
         <div class="gd-stats">
-          <div class="gd-stat"><div class="gd-stat-lbl">Saved</div><div class="gd-stat-val">₹1.2L</div></div>
-          <div class="gd-stat"><div class="gd-stat-lbl">Remaining</div><div class="gd-stat-val">₹8.8L</div></div>
           <div class="gd-stat"><div class="gd-stat-lbl">Monthly SIP</div><div class="gd-stat-val">₹2,000</div></div>
+          <div class="gd-stat"><div class="gd-stat-lbl">Linked funds</div><div class="gd-stat-val">1 fund</div></div>
+          <div class="gd-stat"><div class="gd-stat-lbl">Years left</div><div class="gd-stat-val">9 yrs</div></div>
         </div>
       </div>
 
-      <div class="goal-detail" onclick="showToast('Emergency fund — nearly there! ₹60,000 to go.')">
+      <div class="goal-detail" onclick="showToast('Retirement · ₹2,000/mo SIP increase recommended for early retirement')">
         <div class="gd-head">
-          <div class="gd-icon" style="background:#081508;">🛡</div>
-          <div>
-            <div class="gd-title">Emergency fund</div>
-            <div class="gd-target">Target ₹3,00,000 · Ongoing</div>
+          <div class="gd-icon" style="background:#0A0A1A;">🌅</div>
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <div class="gd-title">Retirement</div>
+              <div style="font-size:12px;font-weight:600;color:#00C9A7;background:#091A14;padding:3px 8px;border-radius:99px;">On track</div>
+            </div>
+            <div class="gd-target">Target ₹2.4Cr · Age 60 · 2051</div>
           </div>
         </div>
-        <div class="gd-bar"><div class="gd-fill" style="width:80%;background:#4CD964;"></div></div>
-        <div style="display:flex;justify-content:space-between;font-size:11px;color:#444;margin-bottom:14px;margin-top:-6px;">
-          <span>₹2,40,000 saved</span><span>80% · almost there 🎉</span>
+        <div class="gd-bar"><div class="gd-fill" style="width:22%;background:#5B6BFF;"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#444;margin-bottom:12px;margin-top:-4px;">
+          <span>₹12.45L saved · 22%</span><span>25 years to go</span>
         </div>
         <div class="gd-stats">
-          <div class="gd-stat"><div class="gd-stat-lbl">Saved</div><div class="gd-stat-val">₹2.4L</div></div>
-          <div class="gd-stat"><div class="gd-stat-lbl">Remaining</div><div class="gd-stat-val">₹60,000</div></div>
-          <div class="gd-stat"><div class="gd-stat-lbl">Monthly SIP</div><div class="gd-stat-val">₹2,000</div></div>
+          <div class="gd-stat"><div class="gd-stat-lbl">Monthly SIP</div><div class="gd-stat-val">₹6,000</div></div>
+          <div class="gd-stat"><div class="gd-stat-lbl">Linked funds</div><div class="gd-stat-val">3 funds</div></div>
+          <div class="gd-stat"><div class="gd-stat-lbl">Projected</div><div class="gd-stat-val">₹2.4Cr</div></div>
         </div>
       </div>
 
-      <div class="add-goal" onclick="showToast('Add a new goal — retirement, travel, car, education…')">
+      <!-- Debt impact -->
+      <div class="sec-row" style="margin-top:4px;"><span class="sec-title">Debt overview</span></div>
+      <div class="card" style="padding:16px 18px;">
+        <div style="font-size:12px;color:#444;margin-bottom:12px;">Your loans reduce net worth by ₹34.2L — here's the picture</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#1A0A0A;border-radius:10px;border:0.5px solid #3a1a1a;">
+            <div>
+              <div style="font-size:13px;color:#ddd;font-weight:500;">SBI Home Loan</div>
+              <div style="font-size:11px;color:#555;margin-top:2px;">₹22,400/mo · 14 yrs left · 8.5%</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:14px;font-weight:500;color:#FF7070;">₹34.2L</div>
+              <div style="font-size:11px;color:#555;">outstanding</div>
+            </div>
+          </div>
+          <div style="background:#0D2A1E;border:0.5px solid #00503A;border-radius:10px;padding:10px 12px;">
+            <div style="font-size:12px;color:#2A8A70;">💡 Prepay ₹1L now to save ₹3.2L in interest and cut 8 months off your loan.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rebalance alert -->
+      <div style="margin:0 16px 12px;background:#1A1200;border:0.5px solid #3A2A00;border-radius:14px;padding:14px 16px;cursor:pointer;" onclick="showToast('Rebalancing suggestion — your equity is 53%, target is 60%. Consider moving ₹40,000 from FDs to equity.')">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+          <div style="width:6px;height:6px;border-radius:50%;background:#E8C060;"></div>
+          <div style="font-size:13px;font-weight:500;color:#E8C060;">Portfolio rebalance suggested</div>
+        </div>
+        <div style="font-size:12px;color:#7a6020;line-height:1.5;">Your equity is at 53% but your target is 60%. Moving ₹40,000 from FDs to equity now would bring you back on track. <span style="color:#E8C060;">Rebalance →</span></div>
+      </div>
+
+      <div class="add-goal" onclick="showToast('Add a new goal — travel, car, second home…')">
         <div class="add-goal-icon">＋</div>
         <div class="add-goal-label">Add a new goal</div>
       </div>
@@ -807,7 +1006,7 @@
         <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
         <polyline points="6 10 9 7 12 10 17 5"/>
       </svg>
-      <span class="nav-label">Portfolio</span>
+      <span class="nav-label">Grow</span>
     </div>
     <div class="nav-ai-wrap">
       <div class="nav-ai" onclick="showToast('AI assistant — ask about your finances')">
@@ -821,7 +1020,7 @@
       <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
       </svg>
-      <span class="nav-label">Goals</span>
+      <span class="nav-label">Plan</span>
     </div>
     <div class="nav-item" onclick="showToast('Profile & settings')">
       <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -838,9 +1037,8 @@
 
 <div style="margin-top:28px;color:#2a2a2a;font-size:11px;text-align:center;line-height:1.8;">
   Tap anywhere on the prototype to interact<br>
-  Home · Portfolio · Goals tabs are clickable<br>
-  Period toggles update the net worth change<br>
-  Allocation bar segments are tappable
+  Home · Grow (SIP Starter) · Plan (Disciplined Planner)<br>
+  Period toggles · Allocation bar · All cards are tappable
 </div>
 
 <script>
@@ -868,20 +1066,75 @@
     tab.querySelector('.scroll') && (tab.querySelector('.scroll').scrollTop = 0);
   }
 
-  function setPeriod(btn, dir, label, pct) {
+  function setPeriod(btn, dir, absVal, pct) {
     document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('sel'));
     btn.classList.add('sel');
-    const chg = document.getElementById('nw-chg');
-    const txt = document.getElementById('nw-chg-text');
-    const arrow = document.getElementById('nw-arrow');
-    txt.textContent = label + '  ' + pct;
-    if (dir === 'down') {
-      chg.className = 'nw-change down';
-      arrow.innerHTML = '<polygon points="5,9 9,1 1,1" fill="#FF6060"/>';
-    } else {
-      chg.className = 'nw-change up';
-      arrow.innerHTML = '<polygon points="5,1 9,9 1,9" fill="#4CD964"/>';
-    }
+    const absEl = document.getElementById('nw-abs');
+    const pctEl = document.getElementById('nw-pct');
+    const isDown = dir === 'down';
+    const color  = isDown ? '#FF6060' : '#4CD964';
+    const bgColor = isDown ? '#2A0D0D' : '#0D2A14';
+    absEl.textContent = absVal;
+    absEl.style.color = color;
+    pctEl.textContent = pct;
+    pctEl.style.color = color;
+    pctEl.style.background = bgColor;
+  }
+
+  let hidden = false;
+  function toggleHide() {
+    hidden = !hidden;
+    const mask = '₹ ••••••';
+    document.getElementById('nw-val').textContent  = hidden ? mask : '₹12,45,316';
+    document.getElementById('nw-abs').textContent  = hidden ? '——' : document.getElementById('nw-abs').dataset.val || '+₹18,420';
+    document.getElementById('nw-pct').textContent  = hidden ? '—' : document.getElementById('nw-pct').dataset.val || '+1.5%';
+  }
+
+  function showDatePicker() {
+    const existing = document.getElementById('datepicker-modal');
+    if (existing) { existing.remove(); return; }
+    const modal = document.createElement('div');
+    modal.id = 'datepicker-modal';
+    modal.style.cssText = `
+      position:absolute; bottom:100px; left:16px; right:16px;
+      background:#1a1a1a; border:0.5px solid #333; border-radius:18px;
+      padding:18px; z-index:200; box-shadow:0 20px 60px rgba(0,0,0,0.8);
+    `;
+    modal.innerHTML = `
+      <div style="font-size:13px;font-weight:500;color:#ccc;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+        <span>Custom date range</span>
+        <span style="cursor:pointer;color:#555;font-size:18px;line-height:1;" onclick="document.getElementById('datepicker-modal').remove()">×</span>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:14px;">
+        <div style="flex:1;">
+          <div style="font-size:10px;color:#555;margin-bottom:5px;">From</div>
+          <input type="date" id="dp-from" value="2024-01-01" style="width:100%;background:#111;border:0.5px solid #333;border-radius:10px;padding:8px 10px;color:#ccc;font-size:12px;font-family:inherit;outline:none;"/>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:10px;color:#555;margin-bottom:5px;">To</div>
+          <input type="date" id="dp-to" value="2026-05-30" style="width:100%;background:#111;border:0.5px solid #333;border-radius:10px;padding:8px 10px;color:#ccc;font-size:12px;font-family:inherit;outline:none;"/>
+        </div>
+      </div>
+      <button onclick="applyCustomRange()" style="width:100%;background:#002A20;border:0.5px solid #00956E;color:#00C9A7;font-size:13px;font-weight:500;padding:10px;border-radius:10px;cursor:pointer;font-family:inherit;">Apply range</button>
+    `;
+    document.querySelector('.phone').appendChild(modal);
+  }
+
+  function applyCustomRange() {
+    const from = document.getElementById('dp-from').value;
+    const to = document.getElementById('dp-to').value;
+    if (!from || !to) return;
+    const fmtDate = d => { const p = d.split('-'); return p[2]+'/'+p[1]+'/'+p[0].slice(2); };
+    document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('sel'));
+    document.querySelector('.period-btn.more').classList.add('sel');
+    const absEl = document.getElementById('nw-abs');
+    const pctEl = document.getElementById('nw-pct');
+    absEl.textContent = fmtDate(from) + '→' + fmtDate(to);
+    absEl.style.color = '#00C9A7';
+    pctEl.textContent = 'custom';
+    pctEl.style.color = '#00C9A7';
+    pctEl.style.background = '#002A20';
+    document.getElementById('datepicker-modal').remove();
   }
 </script>
 </body>
