@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wealth Tracker — Prototype</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #0a0a0a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 32px 16px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  }
+
+  .prototype-label {
+    color: #444;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  /* ── Phone frame ── */
+  .phone {
+    width: 390px;
+    height: 844px;
+    background: #111;
+    border-radius: 48px;
+    border: 1.5px solid #2a2a2a;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.8), 0 0 0 1px #1a1a1a inset;
+  }
+
+  /* Notch */
+  .notch {
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 120px; height: 34px;
+    background: #111;
+    border-radius: 0 0 20px 20px;
+    z-index: 100;
+  }
+
+  /* ── Status bar ── */
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 28px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    position: relative;
+    z-index: 10;
+    flex-shrink: 0;
+  }
+  .status-right { display: flex; align-items: center; gap: 7px; }
+  .signal { display: flex; align-items: flex-end; gap: 2px; }
+  .signal span { width: 3px; background: #fff; border-radius: 1px; }
+  .batt {
+    width: 24px; height: 12px;
+    border: 1.5px solid rgba(255,255,255,0.6);
+    border-radius: 3px; position: relative;
+    display: flex; align-items: center; padding: 1.5px 1.5px;
+  }
+  .batt::after {
+    content: '';
+    position: absolute; right: -4px; top: 50%;
+    transform: translateY(-50%);
+    width: 2.5px; height: 6px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 0 2px 2px 0;
+  }
+  .batt-fill { background: #4CD964; height: 100%; width: 30%; border-radius: 1px; }
+
+  /* ── Tab system ── */
+  .tab { display: none; flex-direction: column; height: 100%; }
+  .tab.active { display: flex; }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .tab.animate { animation: slideUp 0.22s ease; }
+
+  /* ── Scroll area ── */
+  .scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 100px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .scroll::-webkit-scrollbar { display: none; }
+
+  /* ── Bottom nav ── */
+  .bottom-nav {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 88px;
+    background: rgba(14,14,14,0.97);
+    backdrop-filter: blur(20px);
+    border-top: 0.5px solid #1e1e1e;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 10px;
+    z-index: 50;
+  }
+  .nav-item {
+    flex: 1;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 4px;
+    cursor: pointer;
+    padding: 6px 4px;
+    transition: opacity 0.15s;
+  }
+  .nav-item:hover { opacity: 0.8; }
+  .nav-icon { color: #3a3a3a; transition: color 0.15s; }
+  .nav-label { font-size: 10px; color: #3a3a3a; font-weight: 500; transition: color 0.15s; }
+  .nav-item.active .nav-icon { color: #5B9CF6; }
+  .nav-item.active .nav-label { color: #5B9CF6; }
+
+  .nav-ai-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 4px; margin-top: -16px; }
+  .nav-ai {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, #2E5FCC, #7B4FD8);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 20px rgba(91,79,216,0.45);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .nav-ai:hover { transform: scale(1.05); }
+  .nav-ai-label { font-size: 10px; color: #3a3a3a; font-weight: 500; }
+
+  /* ── Typography ── */
+  .page-header { padding: 18px 22px 14px; }
+  .page-title { font-size: 22px; font-weight: 600; color: #fff; }
+  .page-sub { font-size: 13px; color: #4a4a4a; margin-top: 3px; }
+
+  .sec-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 22px; margin-bottom: 10px; margin-top: 6px;
+  }
+  .sec-title { font-size: 14px; font-weight: 500; color: #fff; }
+  .sec-link { font-size: 12px; color: #5B9CF6; cursor: pointer; }
+  .sec-link:hover { opacity: 0.8; }
+
+  /* ── Cards ── */
+  .card {
+    margin: 0 16px 12px;
+    background: #181818;
+    border: 0.5px solid #272727;
+    border-radius: 20px;
+    padding: 18px 20px;
+  }
+  .card-sm {
+    margin: 0 16px 10px;
+    background: #181818;
+    border: 0.5px solid #272727;
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+
+  /* ── Net worth hero ── */
+  .nw-label { font-size: 12px; color: #555; margin-bottom: 5px; letter-spacing: 0.03em; }
+  .nw-value { font-size: 40px; font-weight: 600; color: #fff; letter-spacing: -1px; line-height: 1; margin-bottom: 6px; }
+  .nw-change {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 13px; font-weight: 500; margin-bottom: 18px;
+  }
+  .nw-change.up { color: #4CD964; }
+  .nw-change.down { color: #FF6060; }
+  .nw-change svg { flex-shrink: 0; }
+  .nw-split { display: flex; border-top: 0.5px solid #222; padding-top: 16px; gap: 0; }
+  .nw-col { flex: 1; text-align: center; }
+  .nw-col:not(:last-child) { border-right: 0.5px solid #222; }
+  .nw-col-label { font-size: 11px; color: #444; margin-bottom: 5px; }
+  .nw-col-val { font-size: 17px; font-weight: 500; color: #fff; }
+  .nw-col-val.red { color: #FF6060; }
+
+  /* ── Period toggle ── */
+  .period-row {
+    display: flex; gap: 7px; padding: 0 16px; margin-bottom: 14px;
+    overflow-x: auto;
+  }
+  .period-row::-webkit-scrollbar { display: none; }
+  .period-btn {
+    flex-shrink: 0;
+    padding: 6px 15px; border-radius: 99px;
+    border: 0.5px solid #272727;
+    background: transparent; color: #555;
+    font-size: 12px; font-weight: 500;
+    cursor: pointer; transition: all 0.15s;
+    font-family: inherit;
+  }
+  .period-btn:hover { border-color: #3a3a3a; color: #888; }
+  .period-btn.sel {
+    background: #0D2349; border-color: #2E5FCC; color: #7BAEFF;
+  }
+
+  /* ── Attention banner ── */
+  .attention {
+    margin: 0 16px 14px;
+    background: #1C1600;
+    border: 0.5px solid #3A2E00;
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .attention:hover { background: #231D00; }
+  .att-left { display: flex; align-items: center; gap: 10px; }
+  .att-pulse {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #E8C060; flex-shrink: 0;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; } 50% { opacity: 0.4; }
+  }
+  .att-main { font-size: 13px; font-weight: 500; color: #E8C060; margin-bottom: 1px; }
+  .att-sub { font-size: 11px; color: #7a6a20; }
+  .att-cta {
+    background: #E8C060; color: #1a1000;
+    font-size: 11px; font-weight: 700;
+    padding: 7px 13px; border-radius: 99px;
+    border: none; cursor: pointer; flex-shrink: 0;
+    font-family: inherit;
+    transition: transform 0.1s;
+  }
+  .att-cta:hover { transform: scale(1.03); }
+
+  /* ── Allocation bar ── */
+  .alloc-bar {
+    height: 10px; border-radius: 99px;
+    display: flex; gap: 2px; overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .alloc-seg { height: 100%; border-radius: 2px; cursor: pointer; transition: opacity 0.15s; }
+  .alloc-seg:hover { opacity: 0.7; }
+  .alloc-legend { display: grid; grid-template-columns: 1fr 1fr; row-gap: 9px; }
+  .leg-item { display: flex; align-items: center; gap: 7px; }
+  .leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .leg-label { font-size: 12px; color: #666; flex: 1; }
+  .leg-val { font-size: 12px; font-weight: 500; color: #ccc; }
+
+  .risk-row { display: flex; gap: 7px; margin-top: 14px; padding-top: 14px; border-top: 0.5px solid #1e1e1e; }
+  .risk-pill {
+    flex: 1; text-align: center; padding: 8px 4px;
+    border-radius: 12px; border: 0.5px solid #2a2a2a; cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .risk-pill:hover { border-color: #444; }
+  .risk-pill.high { background: #1E0D0D; border-color: #3a1a1a; }
+  .risk-pill.mod  { background: #0D1A0D; border-color: #1a3a1a; }
+  .risk-pill.low  { background: #0D1326; border-color: #1a2a4a; }
+  .risk-p-label { font-size: 10px; color: #444; display: block; margin-bottom: 3px; }
+  .risk-p-val { font-size: 15px; font-weight: 500; }
+  .risk-p-val.h { color: #FF8888; }
+  .risk-p-val.m { color: #66DD88; }
+  .risk-p-val.l { color: #6699FF; }
+
+  /* ── Goal cards (home strip) ── */
+  .goal-strip {
+    margin: 0 16px 10px;
+    background: #181818;
+    border: 0.5px solid #272727;
+    border-radius: 16px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .goal-strip:hover { background: #1e1e1e; }
+  .gs-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
+  .gs-name { font-size: 13px; font-weight: 500; color: #ddd; }
+  .gs-pct { font-size: 13px; font-weight: 600; color: #5B9CF6; }
+  .gs-bar { height: 5px; background: #222; border-radius: 99px; overflow: hidden; margin-bottom: 7px; }
+  .gs-fill { height: 100%; border-radius: 99px; }
+  .gs-meta { display: flex; justify-content: space-between; font-size: 11px; color: #444; }
+
+  /* ── Holding rows ── */
+  .holding {
+    margin: 0 16px 9px;
+    background: #181818;
+    border: 0.5px solid #272727;
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex; align-items: center; gap: 13px;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .holding:hover { background: #1e1e1e; }
+  .h-icon {
+    width: 42px; height: 42px; border-radius: 13px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .h-info { flex: 1; min-width: 0; }
+  .h-name { font-size: 13px; font-weight: 500; color: #ddd; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .h-sub  { font-size: 11px; color: #444; }
+  .h-right { text-align: right; flex-shrink: 0; }
+  .h-val  { font-size: 14px; font-weight: 500; color: #ddd; display: block; }
+  .h-ret  { font-size: 11px; margin-top: 2px; }
+  .h-ret.pos { color: #4CD964; }
+  .h-ret.neg { color: #FF6060; }
+  .h-ret.neu { color: #666; }
+
+  /* ── Portfolio tab ── */
+  .port-summary {
+    margin: 0 16px 14px;
+    background: #0A1829;
+    border: 0.5px solid #1A3A6E;
+    border-radius: 18px;
+    padding: 18px 20px;
+  }
+  .ps-label { font-size: 12px; color: #4477AA; margin-bottom: 4px; }
+  .ps-val { font-size: 30px; font-weight: 600; color: #fff; letter-spacing: -0.5px; margin-bottom: 4px; }
+  .ps-xirr { font-size: 13px; color: #4CD964; }
+  .ps-pl { font-size: 12px; color: #5577AA; margin-top: 2px; }
+
+  .fund-card {
+    margin: 0 16px 9px;
+    background: #181818;
+    border: 0.5px solid #272727;
+    border-radius: 16px;
+    padding: 14px 16px;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .fund-card:hover { background: #1e1e1e; }
+  .fund-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .fund-name { font-size: 13px; font-weight: 500; color: #ddd; margin-bottom: 2px; }
+  .fund-type { font-size: 11px; color: #444; }
+  .fund-val { font-size: 14px; font-weight: 500; color: #ddd; text-align: right; }
+  .fund-ret { font-size: 12px; color: #4CD964; text-align: right; margin-top: 2px; }
+  .fund-ret.neg { color: #FF6060; }
+  .fund-bar { height: 3px; background: #222; border-radius: 99px; overflow: hidden; }
+  .fund-bar-fill { height: 100%; border-radius: 99px; background: #2E5FCC; }
+
+  /* ── Goals tab ── */
+  .goal-detail {
+    margin: 0 16px 12px;
+    background: #181818;
+    border: 0.5px solid #272727;
+    border-radius: 20px;
+    padding: 18px;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .goal-detail:hover { background: #1e1e1e; }
+  .gd-head { display: flex; gap: 13px; align-items: flex-start; margin-bottom: 14px; }
+  .gd-icon { width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .gd-title { font-size: 15px; font-weight: 500; color: #ddd; }
+  .gd-target { font-size: 12px; color: #444; margin-top: 3px; }
+  .gd-bar { height: 8px; background: #1e1e1e; border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+  .gd-fill { height: 100%; border-radius: 99px; }
+  .gd-stats { display: flex; }
+  .gd-stat { flex: 1; text-align: center; }
+  .gd-stat:not(:last-child) { border-right: 0.5px solid #222; }
+  .gd-stat-lbl { font-size: 10px; color: #444; margin-bottom: 4px; }
+  .gd-stat-val { font-size: 13px; font-weight: 500; color: #ccc; }
+
+  .add-goal {
+    margin: 4px 16px 12px;
+    background: transparent;
+    border: 0.5px dashed #2a2a2a;
+    border-radius: 16px;
+    padding: 22px;
+    text-align: center;
+    cursor: pointer; transition: border-color 0.15s, background 0.15s;
+  }
+  .add-goal:hover { border-color: #444; background: #141414; }
+  .add-goal-icon { font-size: 22px; color: #333; margin-bottom: 6px; }
+  .add-goal-label { font-size: 13px; color: #444; }
+
+  /* ── Liabilities section ── */
+  .liab-tag {
+    font-size: 10px; font-weight: 600; color: #FF8888;
+    background: #1E0D0D; border: 0.5px solid #3a1a1a;
+    padding: 2px 8px; border-radius: 99px; margin-left: 8px;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── AI nudge ── */
+  .ai-nudge {
+    margin: 0 16px 12px;
+    background: linear-gradient(135deg, #0D1829, #130D29);
+    border: 0.5px solid #1E2E4A;
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex; align-items: center; gap: 12px;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .ai-nudge:hover { background: linear-gradient(135deg, #111e33, #180d33); }
+  .ai-badge {
+    width: 36px; height: 36px; border-radius: 11px;
+    background: linear-gradient(135deg, #2E5FCC, #7B4FD8);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .ai-text { flex: 1; font-size: 12px; color: #6688BB; line-height: 1.4; }
+  .ai-text strong { color: #7BAEFF; display: block; font-size: 13px; margin-bottom: 1px; }
+  .ai-arrow { color: #3a4a6a; font-size: 16px; }
+
+  /* ── Divider ── */
+  .divider { height: 0.5px; background: #1a1a1a; margin: 6px 16px 14px; }
+
+  /* ── Toast ── */
+  #toast {
+    position: fixed; bottom: 120px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #222; color: #ddd;
+    font-size: 13px; padding: 10px 20px;
+    border-radius: 99px; border: 0.5px solid #333;
+    opacity: 0; transition: all 0.2s;
+    pointer-events: none; white-space: nowrap;
+    z-index: 999;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="prototype-label">Prototype · Wealth Tracker · May 2026</div>
+
+<div class="phone">
+  <div class="notch"></div>
+
+  <!-- ════════════════ HOME TAB ════════════════ -->
+  <div class="tab active" id="tab-home">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="status-right">
+        <div class="signal">
+          <span style="height:4px"></span>
+          <span style="height:6px"></span>
+          <span style="height:9px"></span>
+          <span style="height:12px"></span>
+        </div>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+          <path d="M8 2.5C10.5 2.5 12.7 3.6 14.2 5.3L15.5 4C13.6 1.9 11 .5 8 .5S2.4 1.9.5 4L1.8 5.3C3.3 3.6 5.5 2.5 8 2.5Z" fill="white" opacity="0.35"/>
+          <path d="M8 5.5C9.7 5.5 11.2 6.2 12.3 7.3L13.6 6C12.1 4.5 10.2 3.5 8 3.5S3.9 4.5 2.4 6L3.7 7.3C4.8 6.2 6.3 5.5 8 5.5Z" fill="white" opacity="0.65"/>
+          <path d="M8 8.5C9 8.5 9.9 8.9 10.5 9.5L8 12L5.5 9.5C6.1 8.9 7 8.5 8 8.5Z" fill="white"/>
+        </svg>
+        <div class="batt"><div class="batt-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="scroll">
+      <!-- Header -->
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 22px 14px;">
+        <div>
+          <div style="font-size:13px;color:#444;">Good morning 👋</div>
+          <div style="font-size:17px;font-weight:600;color:#fff;margin-top:2px;">Nikhil</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button onclick="showToast('Go Pro — unlock advanced analytics')" style="background:linear-gradient(135deg,#B8922A,#E8C060);color:#1a0e00;font-size:11px;font-weight:700;padding:6px 12px;border-radius:99px;border:none;cursor:pointer;font-family:inherit;">✦ Go Pro</button>
+          <div style="width:34px;height:34px;background:#0D1829;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#5B9CF6;font-size:13px;font-weight:700;cursor:pointer;" onclick="showToast('Profile settings')">N</div>
+        </div>
+      </div>
+
+      <!-- Net worth card -->
+      <div class="card">
+        <div class="nw-label">Your net worth</div>
+        <div class="nw-value" id="nw-val">₹12,45,316</div>
+        <div class="nw-change up" id="nw-chg">
+          <svg id="nw-arrow" width="10" height="10" viewBox="0 0 10 10"><polygon points="5,1 9,9 1,9" fill="#4CD964"/></svg>
+          <span id="nw-chg-text">+₹18,420 this month &nbsp;+1.5%</span>
+        </div>
+        <div class="nw-split">
+          <div class="nw-col">
+            <div class="nw-col-label">Assets</div>
+            <div class="nw-col-val">₹16,20,000</div>
+          </div>
+          <div class="nw-col">
+            <div class="nw-col-label">Liabilities</div>
+            <div class="nw-col-val red">−₹3,74,684</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Period toggle -->
+      <div class="period-row">
+        <button class="period-btn" onclick="setPeriod(this,'down','−₹9,200 today','−0.74%')">1D</button>
+        <button class="period-btn" onclick="setPeriod(this,'up','+₹6,100 this week','+0.5%')">1W</button>
+        <button class="period-btn sel" onclick="setPeriod(this,'up','+₹18,420 this month','+1.5%')">1M</button>
+        <button class="period-btn" onclick="setPeriod(this,'up','+₹62,800 in 3 months','+5.3%')">3M</button>
+        <button class="period-btn" onclick="setPeriod(this,'up','+₹1,82,400 this year','+17.2%')">1Y</button>
+        <button class="period-btn" onclick="setPeriod(this,'up','+₹4,45,316 all time','+55.7%')">All</button>
+      </div>
+
+      <!-- AI nudge -->
+      <div class="ai-nudge" onclick="showToast('AI Insights — Ask me anything about your finances')">
+        <div class="ai-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2L9.5 8.5H3L8.5 12.5L6 19L12 15L18 19L15.5 12.5L21 8.5H14.5Z"/></svg>
+        </div>
+        <div class="ai-text">
+          <strong>AI Insight</strong>
+          Your cash allocation (46%) is high. Ask me how to optimise it.
+        </div>
+        <div class="ai-arrow">›</div>
+      </div>
+
+      <!-- Credit card attention -->
+      <div class="attention" onclick="showToast('HDFC Tata Neu Plus — ₹4,782 due in 6 days')">
+        <div class="att-left">
+          <div class="att-pulse"></div>
+          <div>
+            <div class="att-main">Credit card due</div>
+            <div class="att-sub">HDFC Neu Plus ···5008 — ₹4,782 in 6 days</div>
+          </div>
+        </div>
+        <button class="att-cta" onclick="event.stopPropagation();showToast('Opening payment flow…')">Pay now</button>
+      </div>
+
+      <!-- Asset allocation -->
+      <div class="sec-row"><span class="sec-title">Asset allocation</span><span class="sec-link" onclick="showToast('Full allocation breakdown')">Details →</span></div>
+      <div class="card" style="padding:16px 18px;">
+        <div class="alloc-bar">
+          <div class="alloc-seg" style="width:52%;background:#3B7DD8;" onclick="showToast('Mutual funds — 52% · ₹8,42,200')"></div>
+          <div class="alloc-seg" style="width:18%;background:#4CD964;" onclick="showToast('Indian equity — 18% · ₹2,91,800')"></div>
+          <div class="alloc-seg" style="width:14%;background:#C8A060;" onclick="showToast('Fixed deposits — 14% · ₹2,26,800')"></div>
+          <div class="alloc-seg" style="width:9%;background:#9B6BCC;"  onclick="showToast('International stocks — 9% · ₹1,29,400')"></div>
+          <div class="alloc-seg" style="width:5%;background:#FF8888;"  onclick="showToast('Gold — 5% · ₹81,000')"></div>
+          <div class="alloc-seg" style="width:2%;background:#3a3a3a;"  onclick="showToast('Cash — 2% · ₹48,800')"></div>
+        </div>
+        <div class="alloc-legend">
+          <div class="leg-item"><div class="leg-dot" style="background:#3B7DD8;"></div><span class="leg-label">Mutual funds</span><span class="leg-val">52%</span></div>
+          <div class="leg-item"><div class="leg-dot" style="background:#4CD964;"></div><span class="leg-label">Equity</span><span class="leg-val">18%</span></div>
+          <div class="leg-item"><div class="leg-dot" style="background:#C8A060;"></div><span class="leg-label">Fixed deposits</span><span class="leg-val">14%</span></div>
+          <div class="leg-item"><div class="leg-dot" style="background:#9B6BCC;"></div><span class="leg-label">International</span><span class="leg-val">9%</span></div>
+          <div class="leg-item"><div class="leg-dot" style="background:#FF8888;"></div><span class="leg-label">Gold</span><span class="leg-val">5%</span></div>
+          <div class="leg-item"><div class="leg-dot" style="background:#3a3a3a;"></div><span class="leg-label">Cash</span><span class="leg-val">2%</span></div>
+        </div>
+        <div class="risk-row">
+          <div class="risk-pill high" onclick="showToast('High risk: Equity + small-cap MFs')">
+            <span class="risk-p-label">High risk</span>
+            <span class="risk-p-val h">53%</span>
+          </div>
+          <div class="risk-pill low" onclick="showToast('Low risk: FDs + debt funds + gold')">
+            <span class="risk-p-label">Low risk</span>
+            <span class="risk-p-val l">44%</span>
+          </div>
+          <div class="risk-pill mod" onclick="showToast('Moderate risk: Balanced funds')">
+            <span class="risk-p-label">Moderate</span>
+            <span class="risk-p-val m">3%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Goals strip -->
+      <div class="sec-row"><span class="sec-title">Goals</span><span class="sec-link" onclick="switchTab('goals')">See all →</span></div>
+      <div class="goal-strip" onclick="switchTab('goals')">
+        <div class="gs-header"><span class="gs-name">🏠 Buy a house</span><span class="gs-pct">34%</span></div>
+        <div class="gs-bar"><div class="gs-fill" style="width:34%;background:#3B7DD8;"></div></div>
+        <div class="gs-meta"><span>₹6,80,000 saved</span><span>Target ₹20L · Dec 2029</span></div>
+      </div>
+      <div class="goal-strip" onclick="switchTab('goals')">
+        <div class="gs-header"><span class="gs-name">🎓 Child's education</span><span class="gs-pct">12%</span></div>
+        <div class="gs-bar"><div class="gs-fill" style="width:12%;background:#9B6BCC;"></div></div>
+        <div class="gs-meta"><span>₹1,20,000 saved</span><span>Target ₹10L · 2035</span></div>
+      </div>
+      <div class="goal-strip" onclick="switchTab('goals')">
+        <div class="gs-header"><span class="gs-name">🛡 Emergency fund</span><span class="gs-pct">80%</span></div>
+        <div class="gs-bar"><div class="gs-fill" style="width:80%;background:#4CD964;"></div></div>
+        <div class="gs-meta"><span>₹2,40,000 saved</span><span>Target ₹3L · Ongoing</span></div>
+      </div>
+
+      <!-- Holdings -->
+      <div class="sec-row" style="margin-top:4px;"><span class="sec-title">Holdings</span><span class="sec-link" onclick="switchTab('portfolio')">See all →</span></div>
+      <div class="holding" onclick="switchTab('portfolio')">
+        <div class="h-icon" style="background:#0A1829;">📊</div>
+        <div class="h-info"><div class="h-name">Mutual funds</div><div class="h-sub">8 funds · SIP ₹12,000/mo</div></div>
+        <div class="h-right"><span class="h-val">₹8,42,200</span><span class="h-ret pos">↑ +17.4% XIRR</span></div>
+      </div>
+      <div class="holding" onclick="switchTab('portfolio')">
+        <div class="h-icon" style="background:#0A1A0A;">📈</div>
+        <div class="h-info"><div class="h-name">Indian stocks</div><div class="h-sub">14 holdings · 3 brokers</div></div>
+        <div class="h-right"><span class="h-val">₹2,91,800</span><span class="h-ret pos">↑ +9.2%</span></div>
+      </div>
+      <div class="holding" onclick="switchTab('portfolio')">
+        <div class="h-icon" style="background:#1A1500;">🏦</div>
+        <div class="h-info"><div class="h-name">Fixed deposits</div><div class="h-sub">3 FDs · Next maturity Jun 2025</div></div>
+        <div class="h-right"><span class="h-val">₹2,26,800</span><span class="h-ret neu">7.2% p.a.</span></div>
+      </div>
+      <div class="holding" onclick="switchTab('portfolio')">
+        <div class="h-icon" style="background:#0E0E1E;">🌐</div>
+        <div class="h-info"><div class="h-name">US stocks</div><div class="h-sub">5 stocks · $1,540</div></div>
+        <div class="h-right"><span class="h-val">₹1,29,400</span><span class="h-ret pos">↑ +12.1%</span></div>
+      </div>
+      <div class="holding" onclick="showToast('Gold: SGB + digital gold')">
+        <div class="h-icon" style="background:#1A1000;">🥇</div>
+        <div class="h-info"><div class="h-name">Gold</div><div class="h-sub">SGB + Digital · 14.2g equiv.</div></div>
+        <div class="h-right"><span class="h-val">₹81,000</span><span class="h-ret pos">↑ +8.4%</span></div>
+      </div>
+
+      <!-- Liabilities -->
+      <div class="sec-row" style="margin-top:4px;">
+        <div style="display:flex;align-items:center;">
+          <span class="sec-title">Liabilities</span>
+          <span class="liab-tag">−₹3,74,684</span>
+        </div>
+        <span class="sec-link" onclick="showToast('Manage all liabilities')">Manage →</span>
+      </div>
+      <div class="holding" onclick="showToast('SBI Home Loan — ₹34,20,000 outstanding · 14 yrs left')">
+        <div class="h-icon" style="background:#1A0A0A;">🏠</div>
+        <div class="h-info"><div class="h-name">SBI Home Loan</div><div class="h-sub">EMI ₹22,400/mo · 14 yrs left</div></div>
+        <div class="h-right"><span class="h-val" style="color:#FF7070;">₹34,20,000</span><span class="h-ret neu">8.5% p.a.</span></div>
+      </div>
+      <div class="holding" onclick="showToast('2 credit cards · Next due ₹4,782 in 6 days')">
+        <div class="h-icon" style="background:#1A0A0A;">💳</div>
+        <div class="h-info"><div class="h-name">Credit cards</div><div class="h-sub">2 cards · HDFC + Axis</div></div>
+        <div class="h-right"><span class="h-val" style="color:#FF7070;">₹4,684</span><span class="h-ret neg">Due in 6 days</span></div>
+      </div>
+
+      <div style="height:8px;"></div>
+    </div>
+  </div>
+
+  <!-- ════════════════ PORTFOLIO TAB ════════════════ -->
+  <div class="tab" id="tab-portfolio">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="status-right">
+        <div class="signal"><span style="height:4px"></span><span style="height:6px"></span><span style="height:9px"></span><span style="height:12px"></span></div>
+        <div class="batt"><div class="batt-fill"></div></div>
+      </div>
+    </div>
+    <div class="scroll">
+      <div class="page-header">
+        <div class="page-title">Portfolio</div>
+        <div class="page-sub">All investments consolidated</div>
+      </div>
+
+      <div class="port-summary">
+        <div class="ps-label">Total invested value</div>
+        <div class="ps-val">₹13,71,200</div>
+        <div class="ps-xirr">↑ Overall XIRR: +15.8%</div>
+        <div class="ps-pl">Unrealised P&amp;L: +₹2,49,800 · Invested ₹11,21,400</div>
+      </div>
+
+      <div class="sec-row"><span class="sec-title">Mutual funds</span><span class="sec-link" onclick="showToast('All 8 funds')">8 funds →</span></div>
+      <div class="fund-card">
+        <div class="fund-row">
+          <div><div class="fund-name">Mirae Asset Large Cap</div><div class="fund-type">Large cap · Direct Growth · SIP ₹4,000/mo</div></div>
+          <div><div class="fund-val">₹2,14,320</div><div class="fund-ret">+21.4%</div></div>
+        </div>
+        <div class="fund-bar"><div class="fund-bar-fill" style="width:25%;"></div></div>
+      </div>
+      <div class="fund-card">
+        <div class="fund-row">
+          <div><div class="fund-name">Parag Parikh Flexi Cap</div><div class="fund-type">Flexi cap · Direct Growth · SIP ₹3,000/mo</div></div>
+          <div><div class="fund-val">₹1,87,440</div><div class="fund-ret">+19.2%</div></div>
+        </div>
+        <div class="fund-bar"><div class="fund-bar-fill" style="width:22%;background:#9B6BCC;"></div></div>
+      </div>
+      <div class="fund-card">
+        <div class="fund-row">
+          <div><div class="fund-name">SBI Small Cap</div><div class="fund-type">Small cap · Direct Growth · SIP ₹2,000/mo</div></div>
+          <div><div class="fund-val">₹1,42,800</div><div class="fund-ret">+28.6%</div></div>
+        </div>
+        <div class="fund-bar"><div class="fund-bar-fill" style="width:17%;background:#4CD964;"></div></div>
+      </div>
+      <div class="fund-card">
+        <div class="fund-row">
+          <div><div class="fund-name">HDFC Balanced Advantage</div><div class="fund-type">Dynamic asset alloc · SIP ₹2,000/mo</div></div>
+          <div><div class="fund-val">₹98,600</div><div class="fund-ret">+11.3%</div></div>
+        </div>
+        <div class="fund-bar"><div class="fund-bar-fill" style="width:12%;background:#C8A060;"></div></div>
+      </div>
+      <div class="card-sm" style="text-align:center;cursor:pointer;color:#444;font-size:13px;" onclick="showToast('Showing all 8 funds…')">+ Show 4 more funds</div>
+
+      <div class="sec-row" style="margin-top:8px;"><span class="sec-title">Indian stocks</span><span class="sec-link" onclick="showToast('All 14 holdings')">14 stocks →</span></div>
+      <div class="fund-card">
+        <div class="fund-row">
+          <div><div class="fund-name">Reliance Industries</div><div class="fund-type">NSE · 12 shares · Avg ₹2,640</div></div>
+          <div><div class="fund-val">₹38,400</div><div class="fund-ret">+14.2%</div></div>
+        </div>
+      </div>
+      <div class="fund-card">
+        <div class="fund-row">
+          <div><div class="fund-name">HDFC Bank</div><div class="fund-type">NSE · 25 shares · Avg ₹1,848</div></div>
+          <div><div class="fund-val">₹44,250</div><div class="fund-ret neg">−2.1%</div></div>
+        </div>
+      </div>
+      <div class="fund-card">
+        <div class="fund-row">
+          <div><div class="fund-name">Infosys</div><div class="fund-type">NSE · 8 shares · Avg ₹2,620</div></div>
+          <div><div class="fund-val">₹22,640</div><div class="fund-ret">+7.8%</div></div>
+        </div>
+      </div>
+      <div class="card-sm" style="text-align:center;cursor:pointer;color:#444;font-size:13px;" onclick="showToast('Showing all 14 stocks…')">+ Show 11 more stocks</div>
+
+      <div class="sec-row" style="margin-top:8px;"><span class="sec-title">Fixed deposits</span><span class="sec-link" onclick="showToast('3 FDs')">3 FDs →</span></div>
+      <div class="fund-card">
+        <div class="fund-row">
+          <div><div class="fund-name">SBI FD ···4821</div><div class="fund-type">Matures Jun 2025 · 7.2% p.a.</div></div>
+          <div><div class="fund-val">₹1,00,000</div><div class="fund-ret">+₹14,400 earned</div></div>
+        </div>
+      </div>
+      <div class="fund-card">
+        <div class="fund-row">
+          <div><div class="fund-name">HDFC FD ···2204</div><div class="fund-type">Matures Dec 2025 · 7.5% p.a.</div></div>
+          <div><div class="fund-val">₹1,26,800</div><div class="fund-ret">+₹9,510 earned</div></div>
+        </div>
+      </div>
+      <div style="height:8px;"></div>
+    </div>
+  </div>
+
+  <!-- ════════════════ GOALS TAB ════════════════ -->
+  <div class="tab" id="tab-goals">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="status-right">
+        <div class="signal"><span style="height:4px"></span><span style="height:6px"></span><span style="height:9px"></span><span style="height:12px"></span></div>
+        <div class="batt"><div class="batt-fill"></div></div>
+      </div>
+    </div>
+    <div class="scroll">
+      <div class="page-header">
+        <div class="page-title">Goals</div>
+        <div class="page-sub">₹10,40,000 saved across 3 goals</div>
+      </div>
+
+      <div class="goal-detail" onclick="showToast('House goal — tap to edit or add funds')">
+        <div class="gd-head">
+          <div class="gd-icon" style="background:#081529;">🏠</div>
+          <div>
+            <div class="gd-title">Buy a house</div>
+            <div class="gd-target">Target ₹20,00,000 · December 2029</div>
+          </div>
+        </div>
+        <div class="gd-bar"><div class="gd-fill" style="width:34%;background:#3B7DD8;"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#444;margin-bottom:14px;margin-top:-6px;">
+          <span>₹6,80,000 saved</span><span>34% · on track</span>
+        </div>
+        <div class="gd-stats">
+          <div class="gd-stat"><div class="gd-stat-lbl">Saved</div><div class="gd-stat-val">₹6.8L</div></div>
+          <div class="gd-stat"><div class="gd-stat-lbl">Remaining</div><div class="gd-stat-val">₹13.2L</div></div>
+          <div class="gd-stat"><div class="gd-stat-lbl">Monthly SIP</div><div class="gd-stat-val">₹8,000</div></div>
+        </div>
+      </div>
+
+      <div class="goal-detail" onclick="showToast('Education goal — 23 years to go. Increase SIP?')">
+        <div class="gd-head">
+          <div class="gd-icon" style="background:#130C22;">🎓</div>
+          <div>
+            <div class="gd-title">Child's education</div>
+            <div class="gd-target">Target ₹10,00,000 · 2035</div>
+          </div>
+        </div>
+        <div class="gd-bar"><div class="gd-fill" style="width:12%;background:#9B6BCC;"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#444;margin-bottom:14px;margin-top:-6px;">
+          <span>₹1,20,000 saved</span><span>12% · needs attention</span>
+        </div>
+        <div class="gd-stats">
+          <div class="gd-stat"><div class="gd-stat-lbl">Saved</div><div class="gd-stat-val">₹1.2L</div></div>
+          <div class="gd-stat"><div class="gd-stat-lbl">Remaining</div><div class="gd-stat-val">₹8.8L</div></div>
+          <div class="gd-stat"><div class="gd-stat-lbl">Monthly SIP</div><div class="gd-stat-val">₹2,000</div></div>
+        </div>
+      </div>
+
+      <div class="goal-detail" onclick="showToast('Emergency fund — nearly there! ₹60,000 to go.')">
+        <div class="gd-head">
+          <div class="gd-icon" style="background:#081508;">🛡</div>
+          <div>
+            <div class="gd-title">Emergency fund</div>
+            <div class="gd-target">Target ₹3,00,000 · Ongoing</div>
+          </div>
+        </div>
+        <div class="gd-bar"><div class="gd-fill" style="width:80%;background:#4CD964;"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#444;margin-bottom:14px;margin-top:-6px;">
+          <span>₹2,40,000 saved</span><span>80% · almost there 🎉</span>
+        </div>
+        <div class="gd-stats">
+          <div class="gd-stat"><div class="gd-stat-lbl">Saved</div><div class="gd-stat-val">₹2.4L</div></div>
+          <div class="gd-stat"><div class="gd-stat-lbl">Remaining</div><div class="gd-stat-val">₹60,000</div></div>
+          <div class="gd-stat"><div class="gd-stat-lbl">Monthly SIP</div><div class="gd-stat-val">₹2,000</div></div>
+        </div>
+      </div>
+
+      <div class="add-goal" onclick="showToast('Add a new goal — retirement, travel, car, education…')">
+        <div class="add-goal-icon">＋</div>
+        <div class="add-goal-label">Add a new goal</div>
+      </div>
+      <div style="height:8px;"></div>
+    </div>
+  </div>
+
+  <!-- ════════════════ BOTTOM NAV ════════════════ -->
+  <div class="bottom-nav">
+    <div class="nav-item active" id="nav-home" onclick="switchTab('home')">
+      <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span class="nav-label">Home</span>
+    </div>
+    <div class="nav-item" id="nav-portfolio" onclick="switchTab('portfolio')">
+      <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+        <polyline points="6 10 9 7 12 10 17 5"/>
+      </svg>
+      <span class="nav-label">Portfolio</span>
+    </div>
+    <div class="nav-ai-wrap">
+      <div class="nav-ai" onclick="showToast('AI assistant — ask about your finances')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L9.5 8.5H3L8.5 12.5L6 19L12 15L18 19L15.5 12.5L21 8.5H14.5Z"/>
+        </svg>
+      </div>
+      <span class="nav-ai-label">AI</span>
+    </div>
+    <div class="nav-item" id="nav-goals" onclick="switchTab('goals')">
+      <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+      </svg>
+      <span class="nav-label">Goals</span>
+    </div>
+    <div class="nav-item" onclick="showToast('Profile & settings')">
+      <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+      </svg>
+      <span class="nav-label">Profile</span>
+    </div>
+  </div>
+
+</div><!-- end .phone -->
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<div style="margin-top:28px;color:#2a2a2a;font-size:11px;text-align:center;line-height:1.8;">
+  Tap anywhere on the prototype to interact<br>
+  Home · Portfolio · Goals tabs are clickable<br>
+  Period toggles update the net worth change<br>
+  Allocation bar segments are tappable
+</div>
+
+<script>
+  let toastTimer;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function switchTab(name) {
+    ['home','portfolio','goals'].forEach(n => {
+      document.getElementById('tab-' + n).classList.remove('active','animate');
+      const nav = document.getElementById('nav-' + n);
+      if (nav) nav.classList.remove('active');
+    });
+    const tab = document.getElementById('tab-' + name);
+    tab.classList.add('active');
+    requestAnimationFrame(() => tab.classList.add('animate'));
+    const nav = document.getElementById('nav-' + name);
+    if (nav) nav.classList.add('active');
+    tab.querySelector('.scroll') && (tab.querySelector('.scroll').scrollTop = 0);
+  }
+
+  function setPeriod(btn, dir, label, pct) {
+    document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('sel'));
+    btn.classList.add('sel');
+    const chg = document.getElementById('nw-chg');
+    const txt = document.getElementById('nw-chg-text');
+    const arrow = document.getElementById('nw-arrow');
+    txt.textContent = label + '  ' + pct;
+    if (dir === 'down') {
+      chg.className = 'nw-change down';
+      arrow.innerHTML = '<polygon points="5,9 9,1 1,1" fill="#FF6060"/>';
+    } else {
+      chg.className = 'nw-change up';
+      arrow.innerHTML = '<polygon points="5,1 9,9 1,9" fill="#4CD964"/>';
+    }
+  }
+</script>
+</body>
+</html>
