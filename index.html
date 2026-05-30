@@ -133,12 +133,54 @@
     background: linear-gradient(135deg, #2E5FCC, #7B4FD8);
     border-radius: 16px;
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 6px 20px rgba(91,79,216,0.45);
-    cursor: pointer;
-    transition: transform 0.15s;
+    cursor: pointer; position: relative;
+    animation: aiPulse 2.4s ease-in-out infinite;
   }
-  .nav-ai:hover { transform: scale(1.05); }
+  @keyframes aiPulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(123,79,216,0.7), 0 6px 20px rgba(91,79,216,0.45); }
+    50%      { box-shadow: 0 0 0 8px rgba(123,79,216,0), 0 6px 20px rgba(91,79,216,0.45); }
+  }
+  .nav-ai-dot {
+    position: absolute; top: -3px; right: -3px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #00C9A7; border: 2px solid #000;
+    animation: dotBlink 1.8s ease-in-out infinite;
+  }
+  @keyframes dotBlink {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.4; transform: scale(0.8); }
+  }
   .nav-ai-label { font-size: 10px; color: #3a3a3a; font-weight: 500; }
+
+  /* ── AI chat tab ── */
+  .ai-tab-header { display:flex; align-items:center; gap:12px; padding:16px 20px 14px; border-bottom:0.5px solid #1a1a1a; flex-shrink:0; }
+  .ai-msg-wrap { flex:1; overflow-y:auto; padding:16px 16px 0; display:flex; flex-direction:column; gap:12px; }
+  .ai-msg-wrap::-webkit-scrollbar { display:none; }
+  .ai-bubble { max-width:78%; padding:11px 14px; border-radius:18px; font-size:13px; line-height:1.55; }
+  .ai-bubble.ai { background:#0D2A1E; border:0.5px solid #00503A; color:#ccc; border-radius:4px 18px 18px 18px; align-self:flex-start; }
+  .ai-bubble.user { background:#1E1E1E; border:0.5px solid #2a2a2a; color:#fff; border-radius:18px 4px 18px 18px; align-self:flex-end; }
+  .ai-typing { display:flex; gap:4px; align-items:center; padding:12px 14px; }
+  .ai-typing span { width:7px; height:7px; border-radius:50%; background:#00956E; animation:typingDot 1.2s infinite; }
+  .ai-typing span:nth-child(2) { animation-delay:0.2s; }
+  .ai-typing span:nth-child(3) { animation-delay:0.4s; }
+  @keyframes typingDot { 0%,80%,100%{transform:scale(0.7);opacity:0.5} 40%{transform:scale(1);opacity:1} }
+  .ai-suggestion { background:#161616; border:0.5px solid #2a2a2a; border-radius:14px; padding:13px 16px; cursor:pointer; transition:background 0.15s; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .ai-suggestion:hover { background:#1e1e1e; }
+  .ai-suggestion-text { font-size:13px; color:#ccc; line-height:1.4; }
+  .ai-suggestion-icon { color:#00C9A7; font-size:18px; flex-shrink:0; }
+  .ai-input-wrap { flex-shrink:0; padding:10px 14px 14px; border-top:0.5px solid #1a1a1a; display:flex; gap:8px; align-items:flex-end; }
+  .ai-input { flex:1; background:#1a1a1a; border:0.5px solid #2a2a2a; border-radius:12px; padding:10px 14px; font-size:13px; color:#fff; font-family:inherit; resize:none; outline:none; min-height:40px; max-height:90px; line-height:1.4; }
+  .ai-input::placeholder { color:#444; }
+  .ai-send { width:38px; height:38px; border-radius:12px; background:#00956E; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background 0.15s; }
+  .ai-send:hover { background:#00C9A7; }
+
+  /* ── Net worth graph ── */
+  .nw-graph-wrap {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.42s cubic-bezier(0.32,0.72,0,1), opacity 0.3s ease;
+    opacity: 0;
+  }
+  .nw-graph-wrap.open { max-height: 200px; opacity: 1; }
 
   /* ── Typography ── */
   .page-header { padding: 18px 22px 14px; }
@@ -415,6 +457,52 @@
   /* ── Divider ── */
   .divider { height: 0.5px; background: #1a1a1a; margin: 6px 16px 14px; }
 
+  /* ── Asset/Liability rows ── */
+  .al-row {
+    display: flex; align-items: center; gap: 6px;
+    padding: 9px 0; cursor: pointer; transition: opacity 0.15s;
+  }
+  .al-row:hover { opacity: 0.75; }
+
+  /* ── Bottom sheet overlay ── */
+  #ov-backdrop {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 200; opacity: 0;
+    pointer-events: none; transition: opacity 0.25s;
+  }
+  #ov-backdrop.open { opacity: 1; pointer-events: all; }
+  #ov-sheet {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    background: #181818; border-radius: 24px 24px 0 0;
+    border-top: 0.5px solid #2a2a2a;
+    max-height: 85%; overflow-y: auto;
+    transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.32,0.72,0,1);
+    z-index: 201;
+  }
+  #ov-sheet::-webkit-scrollbar { display: none; }
+  #ov-sheet.open { transform: translateY(0); }
+  .ov-handle { width: 36px; height: 4px; background:#333; border-radius:99px; margin:12px auto 0; }
+  .ov-header { padding: 16px 20px 12px; display:flex; justify-content:space-between; align-items:flex-start; border-bottom:0.5px solid #222; }
+  .ov-title { font-size:17px; font-weight:600; color:#fff; }
+  .ov-subtitle { font-size:12px; color:#444; margin-top:3px; }
+  .ov-close { color:#555; font-size:22px; cursor:pointer; line-height:1; padding:2px 4px; }
+  .ov-body { padding: 16px 20px; }
+  .ov-stat-row { display:flex; gap:8px; margin-bottom:14px; }
+  .ov-stat { flex:1; background:#111; border-radius:12px; padding:12px; }
+  .ov-stat-lbl { font-size:10px; color:#444; margin-bottom:4px; }
+  .ov-stat-val { font-size:15px; font-weight:500; color:#fff; }
+  .ov-item { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:0.5px solid #1e1e1e; }
+  .ov-item:last-child { border-bottom:none; }
+  .ov-item-name { font-size:13px; color:#ddd; }
+  .ov-item-sub { font-size:11px; color:#444; margin-top:2px; }
+  .ov-item-val { font-size:13px; font-weight:500; color:#ddd; text-align:right; }
+  .ov-item-ret { font-size:11px; text-align:right; margin-top:2px; }
+  .ov-cta-row { display:flex; gap:8px; margin-top:18px; padding-top:16px; border-top:0.5px solid #1e1e1e; padding-bottom:8px; }
+  .ov-cta-primary { flex:1; background:#00956E; color:#fff; border:none; border-radius:12px; padding:13px; font-size:13px; font-weight:600; cursor:pointer; font-family:inherit; }
+  .ov-cta-secondary { flex:1; background:#161616; color:#ccc; border:0.5px solid #2a2a2a; border-radius:12px; padding:13px; font-size:13px; font-weight:500; cursor:pointer; font-family:inherit; }
+  .ov-cta-danger { flex:1; background:#1A0808; color:#FF8888; border:0.5px solid #3a1a1a; border-radius:12px; padding:13px; font-size:13px; font-weight:500; cursor:pointer; font-family:inherit; }
+
   /* ── Toast ── */
   #toast {
     position: fixed; bottom: 120px; left: 50%;
@@ -459,11 +547,8 @@
     <div class="scroll">
       <!-- Header -->
       <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 22px 16px;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div>
-            <div style="font-size:26px;font-weight:700;color:#fff;letter-spacing:-0.3px;line-height:1.1;">Hi, Nikhil</div>
-          </div>
-          <svg onclick="toggleHide()" style="cursor:pointer;flex-shrink:0;" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <div>
+          <div style="font-size:26px;font-weight:700;color:#fff;letter-spacing:-0.3px;line-height:1.1;">Hi, Nikhil</div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
           <button onclick="showToast('Go Pro — unlock advanced analytics')" style="background:linear-gradient(135deg,#B8922A,#E8C060);color:#1a0e00;font-size:11px;font-weight:700;padding:6px 12px;border-radius:99px;border:none;cursor:pointer;font-family:inherit;">♛ Go Pro</button>
@@ -471,9 +556,12 @@
         </div>
       </div>
 
-      <!-- Net worth card -->
-      <div class="card">
-        <div class="nw-label">Your net worth</div>
+      <!-- ── CARD 1: Net Worth ── -->
+      <div class="card" style="margin-bottom:10px;cursor:pointer;" onclick="toggleGraph()">
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:5px;">
+          <span class="nw-label" style="margin-bottom:0;">Your net worth</span>
+          <svg onclick="event.stopPropagation();toggleHide()" id="eye-icon" style="cursor:pointer;flex-shrink:0;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
         <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-bottom:2px;">
           <div class="nw-value" id="nw-val" style="margin-bottom:0;">₹12,45,316</div>
           <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-bottom:4px;flex-shrink:0;text-align:right;">
@@ -482,88 +570,202 @@
           </div>
         </div>
 
-        <!-- Period toggle — inside card -->
-        <div class="period-row">
-          <button class="period-btn" onclick="setPeriod(this,'down','−₹9,200','−0.74%')">1D</button>
-          <button class="period-btn" onclick="setPeriod(this,'up','+₹6,100','+0.5%')">1W</button>
-          <button class="period-btn sel" onclick="setPeriod(this,'up','+₹18,420','+1.5%')">1M</button>
-          <button class="period-btn" onclick="setPeriod(this,'up','+₹62,800','+5.3%')">3M</button>
-          <button class="period-btn" onclick="setPeriod(this,'up','+₹98,400','+8.6%')">6M</button>
-          <button class="period-btn" onclick="setPeriod(this,'up','+₹1,82,400','+17.2%')">1Y</button>
-          <button class="period-btn" onclick="setPeriod(this,'up','+₹4,45,316','+55.7%')">Full</button>
-          <button class="period-btn more" onclick="showDatePicker()">More ›</button>
+        <!-- Period toggle — stop propagation so period buttons don't double-fire toggleGraph -->
+        <div class="period-row" onclick="event.stopPropagation()">
+          <button class="period-btn" onclick="setPeriod(this,'down','−₹9,200','−0.74%','1D')">1D</button>
+          <button class="period-btn" onclick="setPeriod(this,'up','+₹6,100','+0.5%','1W')">1W</button>
+          <button class="period-btn sel" onclick="setPeriod(this,'up','+₹18,420','+1.5%','1M')">1M</button>
+          <button class="period-btn" onclick="setPeriod(this,'up','+₹62,800','+5.3%','3M')">3M</button>
+          <button class="period-btn" onclick="setPeriod(this,'up','+₹98,400','+8.6%','6M')">6M</button>
+          <button class="period-btn" onclick="setPeriod(this,'up','+₹1,82,400','+17.2%','1Y')">1Y</button>
+          <button class="period-btn" onclick="setPeriod(this,'up','+₹4,45,316','+55.7%','Full')">Full</button>
+          <button class="period-btn more" onclick="showDatePicker();event.stopPropagation()">More ›</button>
         </div>
 
-        <div class="nw-split">
-          <div class="nw-col">
-            <div class="nw-col-label">Assets</div>
-            <div class="nw-col-val">₹16,20,000</div>
+        <!-- Expandable graph -->
+        <div class="nw-graph-wrap" id="nw-graph-wrap">
+          <div style="padding:8px 0 4px;">
+            <canvas id="nw-chart" height="140"></canvas>
           </div>
-          <div class="nw-col">
-            <div class="nw-col-label">Liabilities</div>
-            <div class="nw-col-val red">−₹3,74,684</div>
+        </div>
+
+        <!-- Graph indicator — bottom of card -->
+        <div style="display:flex;justify-content:center;align-items:center;padding:8px 0 2px;gap:5px;">
+          <svg id="nw-graph-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="transition:stroke 0.25s;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <div id="nw-graph-dots" style="display:flex;gap:3px;align-items:center;">
+            <div style="width:3px;height:3px;border-radius:50%;background:#333;transition:background 0.25s;"></div>
+            <div style="width:18px;height:2px;border-radius:99px;background:#333;transition:background 0.25s;"></div>
+            <div style="width:3px;height:3px;border-radius:50%;background:#333;transition:background 0.25s;"></div>
           </div>
         </div>
       </div>
 
-      <!-- AI nudge -->
-      <div class="ai-nudge" onclick="showToast('AI Insights — Ask me anything about your finances')">
-        <div class="ai-badge">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2L9.5 8.5H3L8.5 12.5L6 19L12 15L18 19L15.5 12.5L21 8.5H14.5Z"/></svg>
+      <!-- ── CARD 2: Assets & Liabilities ── -->
+      <div class="card" style="padding:0;overflow:hidden;margin-bottom:14px;">
+        <!-- Tab row -->
+        <div style="display:flex;border-bottom:0.5px solid #222;">
+          <div id="nw-tab-a" onclick="slideToPanel(0)" style="flex:1;text-align:center;padding:14px 0 12px;cursor:pointer;border-bottom:2px solid #00C9A7;transition:all 0.2s;">
+            <div style="font-size:11px;color:#00C9A7;margin-bottom:4px;">Assets</div>
+            <div style="font-size:17px;font-weight:500;color:#fff;">₹16,20,000</div>
+          </div>
+          <div style="width:0.5px;background:#222;flex-shrink:0;"></div>
+          <div id="nw-tab-l" onclick="slideToPanel(1)" style="flex:1;text-align:center;padding:14px 0 12px;cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;">
+            <div style="font-size:11px;color:#555;margin-bottom:4px;">Liabilities</div>
+            <div style="font-size:17px;font-weight:500;color:#888;">−₹3,74,684</div>
+          </div>
         </div>
-        <div class="ai-text">
-          <strong>AI Insight</strong>
-          Your cash allocation (46%) is high. Ask me how to optimise it.
-        </div>
-        <div class="ai-arrow">›</div>
-      </div>
+        <!-- Slider — overflow:hidden clips panels, width:200% allows translateX(-50%) -->
+        <div style="overflow:hidden;">
+        <div id="al-panels" style="display:flex;width:200%;transition:transform 0.32s cubic-bezier(0.32,0.72,0,1);will-change:transform;">
 
-      <!-- Credit card attention -->
-      <div class="attention" onclick="showToast('HDFC Tata Neu Plus — ₹4,782 due in 6 days')">
-        <div class="att-left">
-          <div class="att-pulse"></div>
-          <div>
-            <div class="att-main">Credit card due</div>
-            <div class="att-sub">HDFC Neu Plus ···5008 — ₹4,782 in 6 days</div>
+        <!-- ASSETS PANEL -->
+        <div style="width:50%;background:#161616;padding:16px;flex-shrink:0;">
+          <!-- Allocation bar -->
+          <div class="alloc-bar" style="margin-bottom:14px;">
+            <div class="alloc-seg" style="width:52%;background:#00C9A7;"></div>
+            <div class="alloc-seg" style="width:18%;background:#4CD964;"></div>
+            <div class="alloc-seg" style="width:14%;background:#C8A060;"></div>
+            <div class="alloc-seg" style="width:9%;background:#9B6BCC;"></div>
+            <div class="alloc-seg" style="width:5%;background:#FF8888;"></div>
+            <div class="alloc-seg" style="width:2%;background:#3a3a3a;"></div>
+          </div>
+          <!-- Asset rows -->
+          <div style="display:flex;flex-direction:column;gap:2px;">
+            <div class="al-row" onclick="openOverlay('mf')">
+              <div style="display:flex;align-items:center;gap:10px;flex:1;">
+                <div style="width:8px;height:8px;border-radius:50%;background:#00C9A7;flex-shrink:0;"></div>
+                <div>
+                  <div style="font-size:13px;font-weight:500;color:#ddd;">Mutual funds</div>
+                  <div style="font-size:11px;color:#444;">8 funds · SIP ₹12,000/mo</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:13px;font-weight:500;color:#ddd;">₹8,42,200</div>
+                <div style="font-size:11px;color:#00C9A7;">↑ +17.4% XIRR</div>
+              </div>
+              <div style="color:#333;margin-left:6px;font-size:14px;">›</div>
+            </div>
+            <div style="height:0.5px;background:#1e1e1e;margin:4px 0;"></div>
+            <div class="al-row" onclick="openOverlay('eq')">
+              <div style="display:flex;align-items:center;gap:10px;flex:1;">
+                <div style="width:8px;height:8px;border-radius:50%;background:#4CD964;flex-shrink:0;"></div>
+                <div>
+                  <div style="font-size:13px;font-weight:500;color:#ddd;">Indian stocks</div>
+                  <div style="font-size:11px;color:#444;">14 holdings · 3 brokers</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:13px;font-weight:500;color:#ddd;">₹2,91,800</div>
+                <div style="font-size:11px;color:#4CD964;">↑ +9.2%</div>
+              </div>
+              <div style="color:#333;margin-left:6px;font-size:14px;">›</div>
+            </div>
+            <div style="height:0.5px;background:#1e1e1e;margin:4px 0;"></div>
+            <div class="al-row" onclick="openOverlay('fd')">
+              <div style="display:flex;align-items:center;gap:10px;flex:1;">
+                <div style="width:8px;height:8px;border-radius:50%;background:#C8A060;flex-shrink:0;"></div>
+                <div>
+                  <div style="font-size:13px;font-weight:500;color:#ddd;">Fixed deposits</div>
+                  <div style="font-size:11px;color:#444;">3 FDs · Next maturity Jun 2025</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:13px;font-weight:500;color:#ddd;">₹2,26,800</div>
+                <div style="font-size:11px;color:#888;">7.2% p.a.</div>
+              </div>
+              <div style="color:#333;margin-left:6px;font-size:14px;">›</div>
+            </div>
+            <div style="height:0.5px;background:#1e1e1e;margin:4px 0;"></div>
+            <div class="al-row" onclick="openOverlay('us')">
+              <div style="display:flex;align-items:center;gap:10px;flex:1;">
+                <div style="width:8px;height:8px;border-radius:50%;background:#9B6BCC;flex-shrink:0;"></div>
+                <div>
+                  <div style="font-size:13px;font-weight:500;color:#ddd;">US stocks</div>
+                  <div style="font-size:11px;color:#444;">5 stocks · $1,540</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:13px;font-weight:500;color:#ddd;">₹1,29,400</div>
+                <div style="font-size:11px;color:#4CD964;">↑ +12.1%</div>
+              </div>
+              <div style="color:#333;margin-left:6px;font-size:14px;">›</div>
+            </div>
+            <div style="height:0.5px;background:#1e1e1e;margin:4px 0;"></div>
+            <div class="al-row" onclick="openOverlay('gold')">
+              <div style="display:flex;align-items:center;gap:10px;flex:1;">
+                <div style="width:8px;height:8px;border-radius:50%;background:#FF8888;flex-shrink:0;"></div>
+                <div>
+                  <div style="font-size:13px;font-weight:500;color:#ddd;">Gold</div>
+                  <div style="font-size:11px;color:#444;">SGB + Digital · 14.2g equiv.</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:13px;font-weight:500;color:#ddd;">₹81,000</div>
+                <div style="font-size:11px;color:#4CD964;">↑ +8.4%</div>
+              </div>
+              <div style="color:#333;margin-left:6px;font-size:14px;">›</div>
+            </div>
+          </div>
+          <!-- Asset allocation CTA -->
+          <div style="margin-top:14px;padding-top:14px;border-top:0.5px solid #1e1e1e;">
+            <button onclick="openOverlay('alloc')" style="width:100%;background:#091A14;border:0.5px solid #00503A;border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:inherit;">
+              <div style="text-align:left;">
+                <div style="font-size:13px;font-weight:500;color:#00C9A7;">View asset allocation</div>
+                <div style="font-size:11px;color:#2A8A70;margin-top:2px;">Risk profile · Rebalancing · Benchmarks</div>
+              </div>
+              <div style="font-size:18px;color:#00956E;">›</div>
+            </button>
           </div>
         </div>
-        <button class="att-cta" onclick="event.stopPropagation();showToast('Opening payment flow…')">Pay now</button>
-      </div>
 
-      <!-- Asset allocation -->
-      <div class="sec-row"><span class="sec-title">Asset allocation</span><span class="sec-link" onclick="showToast('Full allocation breakdown')">Details →</span></div>
-      <div class="card" style="padding:16px 18px;">
-        <div class="alloc-bar">
-          <div class="alloc-seg" style="width:52%;background:#00C9A7;" onclick="showToast('Mutual funds — 52% · ₹8,42,200')"></div>
-          <div class="alloc-seg" style="width:18%;background:#4CD964;" onclick="showToast('Indian equity — 18% · ₹2,91,800')"></div>
-          <div class="alloc-seg" style="width:14%;background:#C8A060;" onclick="showToast('Fixed deposits — 14% · ₹2,26,800')"></div>
-          <div class="alloc-seg" style="width:9%;background:#9B6BCC;"  onclick="showToast('International stocks — 9% · ₹1,29,400')"></div>
-          <div class="alloc-seg" style="width:5%;background:#FF8888;"  onclick="showToast('Gold — 5% · ₹81,000')"></div>
-          <div class="alloc-seg" style="width:2%;background:#3a3a3a;"  onclick="showToast('Cash — 2% · ₹48,800')"></div>
-        </div>
-        <div class="alloc-legend">
-          <div class="leg-item"><div class="leg-dot" style="background:#00C9A7;"></div><span class="leg-label">Mutual funds</span><span class="leg-val">52%</span></div>
-          <div class="leg-item"><div class="leg-dot" style="background:#4CD964;"></div><span class="leg-label">Equity</span><span class="leg-val">18%</span></div>
-          <div class="leg-item"><div class="leg-dot" style="background:#C8A060;"></div><span class="leg-label">Fixed deposits</span><span class="leg-val">14%</span></div>
-          <div class="leg-item"><div class="leg-dot" style="background:#9B6BCC;"></div><span class="leg-label">International</span><span class="leg-val">9%</span></div>
-          <div class="leg-item"><div class="leg-dot" style="background:#FF8888;"></div><span class="leg-label">Gold</span><span class="leg-val">5%</span></div>
-          <div class="leg-item"><div class="leg-dot" style="background:#3a3a3a;"></div><span class="leg-label">Cash</span><span class="leg-val">2%</span></div>
-        </div>
-        <div class="risk-row">
-          <div class="risk-pill high" onclick="showToast('High risk: Equity + small-cap MFs')">
-            <span class="risk-p-label">High risk</span>
-            <span class="risk-p-val h">53%</span>
+        <!-- LIABILITIES PANEL -->
+        <div style="width:50%;background:#161616;padding:16px;flex-shrink:0;">
+          <div style="font-size:12px;color:#444;margin-bottom:14px;">Total outstanding: <span style="color:#FF7070;font-weight:500;">₹3,74,684</span></div>
+          <div style="display:flex;flex-direction:column;gap:2px;">
+            <div class="al-row" onclick="openOverlay('loan')">
+              <div style="display:flex;align-items:center;gap:10px;flex:1;">
+                <div style="width:36px;height:36px;background:#1A0A0A;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">🏠</div>
+                <div>
+                  <div style="font-size:13px;font-weight:500;color:#ddd;">SBI Home Loan</div>
+                  <div style="font-size:11px;color:#444;">EMI ₹22,400/mo · 14 yrs left</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:13px;font-weight:500;color:#FF7070;">₹34,20,000</div>
+                <div style="font-size:11px;color:#888;">8.5% p.a.</div>
+              </div>
+              <div style="color:#333;margin-left:6px;font-size:14px;">›</div>
+            </div>
+            <div style="height:0.5px;background:#1e1e1e;margin:8px 0;"></div>
+            <div class="al-row" onclick="openOverlay('cc')">
+              <div style="display:flex;align-items:center;gap:10px;flex:1;">
+                <div style="width:36px;height:36px;background:#1A0A0A;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">💳</div>
+                <div>
+                  <div style="font-size:13px;font-weight:500;color:#ddd;">Credit cards</div>
+                  <div style="font-size:11px;color:#FF8888;">HDFC due in 6 days</div>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:13px;font-weight:500;color:#FF7070;">₹4,684</div>
+                <div style="font-size:11px;color:#FF8888;">Due Jun 5</div>
+              </div>
+              <div style="color:#333;margin-left:6px;font-size:14px;">›</div>
+            </div>
           </div>
-          <div class="risk-pill low" onclick="showToast('Low risk: FDs + debt funds + gold')">
-            <span class="risk-p-label">Low risk</span>
-            <span class="risk-p-val l">44%</span>
-          </div>
-          <div class="risk-pill mod" onclick="showToast('Moderate risk: Balanced funds')">
-            <span class="risk-p-label">Moderate</span>
-            <span class="risk-p-val m">3%</span>
+          <!-- Liability bar -->
+          <div style="margin-top:16px;padding-top:14px;border-top:0.5px solid #1e1e1e;">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:#444;margin-bottom:6px;">
+              <span>Debt-to-asset ratio</span><span style="color:#FF8888;">23%</span>
+            </div>
+            <div style="height:6px;background:#1e1e1e;border-radius:99px;overflow:hidden;">
+              <div style="height:100%;width:23%;background:#FF7070;border-radius:99px;"></div>
+            </div>
+            <div style="font-size:11px;color:#444;margin-top:6px;">Below 40% is healthy — you're in good shape</div>
           </div>
         </div>
-      </div>
+      </div><!-- end al-panels (width:200%) -->
+      </div><!-- end overflow:hidden -->
+      </div><!-- end card 2 -->
 
       <!-- Goals strip -->
       <div class="sec-row"><span class="sec-title">Goals</span><span class="sec-link" onclick="switchTab('goals')">See all →</span></div>
@@ -581,53 +783,6 @@
         <div class="gs-header"><span class="gs-name">🛡 Emergency fund</span><span class="gs-pct">80%</span></div>
         <div class="gs-bar"><div class="gs-fill" style="width:80%;background:#4CD964;"></div></div>
         <div class="gs-meta"><span>₹2,40,000 saved</span><span>Target ₹3L · Ongoing</span></div>
-      </div>
-
-      <!-- Holdings -->
-      <div class="sec-row" style="margin-top:4px;"><span class="sec-title">Holdings</span><span class="sec-link" onclick="switchTab('portfolio')">See all →</span></div>
-      <div class="holding" onclick="switchTab('portfolio')">
-        <div class="h-icon" style="background:#091A14;">📊</div>
-        <div class="h-info"><div class="h-name">Mutual funds</div><div class="h-sub">8 funds · SIP ₹12,000/mo</div></div>
-        <div class="h-right"><span class="h-val">₹8,42,200</span><span class="h-ret pos">↑ +17.4% XIRR</span></div>
-      </div>
-      <div class="holding" onclick="switchTab('portfolio')">
-        <div class="h-icon" style="background:#0A1A0A;">📈</div>
-        <div class="h-info"><div class="h-name">Indian stocks</div><div class="h-sub">14 holdings · 3 brokers</div></div>
-        <div class="h-right"><span class="h-val">₹2,91,800</span><span class="h-ret pos">↑ +9.2%</span></div>
-      </div>
-      <div class="holding" onclick="switchTab('portfolio')">
-        <div class="h-icon" style="background:#1A1500;">🏦</div>
-        <div class="h-info"><div class="h-name">Fixed deposits</div><div class="h-sub">3 FDs · Next maturity Jun 2025</div></div>
-        <div class="h-right"><span class="h-val">₹2,26,800</span><span class="h-ret neu">7.2% p.a.</span></div>
-      </div>
-      <div class="holding" onclick="switchTab('portfolio')">
-        <div class="h-icon" style="background:#0E0E1E;">🌐</div>
-        <div class="h-info"><div class="h-name">US stocks</div><div class="h-sub">5 stocks · $1,540</div></div>
-        <div class="h-right"><span class="h-val">₹1,29,400</span><span class="h-ret pos">↑ +12.1%</span></div>
-      </div>
-      <div class="holding" onclick="showToast('Gold: SGB + digital gold')">
-        <div class="h-icon" style="background:#1A1000;">🥇</div>
-        <div class="h-info"><div class="h-name">Gold</div><div class="h-sub">SGB + Digital · 14.2g equiv.</div></div>
-        <div class="h-right"><span class="h-val">₹81,000</span><span class="h-ret pos">↑ +8.4%</span></div>
-      </div>
-
-      <!-- Liabilities -->
-      <div class="sec-row" style="margin-top:4px;">
-        <div style="display:flex;align-items:center;">
-          <span class="sec-title">Liabilities</span>
-          <span class="liab-tag">−₹3,74,684</span>
-        </div>
-        <span class="sec-link" onclick="showToast('Manage all liabilities')">Manage →</span>
-      </div>
-      <div class="holding" onclick="showToast('SBI Home Loan — ₹34,20,000 outstanding · 14 yrs left')">
-        <div class="h-icon" style="background:#1A0A0A;">🏠</div>
-        <div class="h-info"><div class="h-name">SBI Home Loan</div><div class="h-sub">EMI ₹22,400/mo · 14 yrs left</div></div>
-        <div class="h-right"><span class="h-val" style="color:#FF7070;">₹34,20,000</span><span class="h-ret neu">8.5% p.a.</span></div>
-      </div>
-      <div class="holding" onclick="showToast('2 credit cards · Next due ₹4,782 in 6 days')">
-        <div class="h-icon" style="background:#1A0A0A;">💳</div>
-        <div class="h-info"><div class="h-name">Credit cards</div><div class="h-sub">2 cards · HDFC + Axis</div></div>
-        <div class="h-right"><span class="h-val" style="color:#FF7070;">₹4,684</span><span class="h-ret neg">Due in 6 days</span></div>
       </div>
 
       <div style="height:8px;"></div>
@@ -993,6 +1148,73 @@
     </div>
   </div>
 
+  <!-- ════════════════ AI CHAT TAB ════════════════ -->
+  <div class="tab" id="tab-ai" style="flex-direction:column;">
+    <div class="status-bar">
+      <span>9:41</span>
+      <div class="status-right">
+        <div class="signal"><span style="height:4px"></span><span style="height:6px"></span><span style="height:9px"></span><span style="height:12px"></span></div>
+        <div class="batt"><div class="batt-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Chat header -->
+    <div class="ai-tab-header">
+      <div style="width:36px;height:36px;background:linear-gradient(135deg,#2E5FCC,#7B4FD8);border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;animation:aiPulse 2.4s ease-in-out infinite;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2L9.5 8.5H3L8.5 12.5L6 19L12 15L18 19L15.5 12.5L21 8.5H14.5Z"/></svg>
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:15px;font-weight:600;color:#fff;">AI Assistant</div>
+        <div style="font-size:11px;color:#00C9A7;margin-top:1px;">Knows your full portfolio</div>
+      </div>
+      <div style="width:8px;height:8px;border-radius:50%;background:#00C9A7;animation:dotBlink 1.8s ease-in-out infinite;"></div>
+    </div>
+
+    <!-- Messages area -->
+    <div class="ai-msg-wrap" id="ai-msg-wrap">
+      <!-- Welcome bubble -->
+      <div class="ai-bubble ai">
+        Hi Nikhil 👋 I can see your full portfolio — ₹12.45L net worth across MFs, stocks, FDs, gold, and your SBI home loan. What would you like to explore?
+      </div>
+
+      <!-- Suggestion cards -->
+      <div id="ai-suggestions-wrap" style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+        <div style="font-size:11px;color:#444;padding:0 2px;margin-bottom:2px;">Suggested questions</div>
+        <div class="ai-suggestion" onclick="sendSuggestion(0)">
+          <span class="ai-suggestion-text">Analyse my portfolio for assets that have de-grown recently</span>
+          <span class="ai-suggestion-icon">📉</span>
+        </div>
+        <div class="ai-suggestion" onclick="sendSuggestion(1)">
+          <span class="ai-suggestion-text">How can I close my home loan early?</span>
+          <span class="ai-suggestion-icon">🏠</span>
+        </div>
+        <div class="ai-suggestion" id="lumpsum-suggestion" onclick="toggleLumpsumInput()">
+          <div style="flex:1;">
+            <div class="ai-suggestion-text">I have a lumpsum amount — should I invest or close my loan?</div>
+            <div id="lumpsum-input-wrap" style="display:none;margin-top:10px;display:none;">
+              <div style="display:flex;gap:8px;align-items:center;" onclick="event.stopPropagation()">
+                <span style="font-size:12px;color:#555;">₹</span>
+                <input id="lumpsum-val" type="number" placeholder="Amount in lakhs" style="flex:1;background:#111;border:0.5px solid #333;border-radius:8px;padding:7px 10px;font-size:12px;color:#fff;font-family:inherit;outline:none;" onclick="event.stopPropagation()"/>
+                <span style="font-size:12px;color:#555;">L</span>
+                <button onclick="event.stopPropagation();sendLumpsum()" style="background:#00956E;border:none;border-radius:8px;padding:7px 12px;font-size:12px;color:#fff;cursor:pointer;font-family:inherit;">Ask</button>
+              </div>
+            </div>
+          </div>
+          <span class="ai-suggestion-icon">💰</span>
+        </div>
+      </div>
+      <div style="height:8px;"></div>
+    </div>
+
+    <!-- Input bar -->
+    <div class="ai-input-wrap">
+      <textarea class="ai-input" id="ai-input" placeholder="Ask anything about your finances…" rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAiMessage();}"></textarea>
+      <button class="ai-send" onclick="sendAiMessage()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </div>
+
   <!-- ════════════════ BOTTOM NAV ════════════════ -->
   <div class="bottom-nav">
     <div class="nav-item active" id="nav-home" onclick="switchTab('home')">
@@ -1009,10 +1231,11 @@
       <span class="nav-label">Grow</span>
     </div>
     <div class="nav-ai-wrap">
-      <div class="nav-ai" onclick="showToast('AI assistant — ask about your finances')">
+      <div class="nav-ai" onclick="switchTab('ai')" id="nav-ai-btn">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2L9.5 8.5H3L8.5 12.5L6 19L12 15L18 19L15.5 12.5L21 8.5H14.5Z"/>
         </svg>
+        <div class="nav-ai-dot"></div>
       </div>
       <span class="nav-ai-label">AI</span>
     </div>
@@ -1030,6 +1253,17 @@
     </div>
   </div>
 
+  <!-- ── Overlay backdrop + bottom sheet ── -->
+  <div id="ov-backdrop" onclick="closeOverlay()"></div>
+  <div id="ov-sheet">
+    <div class="ov-handle"></div>
+    <div class="ov-header">
+      <div><div class="ov-title" id="ov-title"></div><div class="ov-subtitle" id="ov-subtitle"></div></div>
+      <span class="ov-close" onclick="closeOverlay()">×</span>
+    </div>
+    <div class="ov-body" id="ov-body"></div>
+  </div>
+
 </div><!-- end .phone -->
 
 <!-- Toast -->
@@ -1041,6 +1275,7 @@
   Period toggles · Allocation bar · All cards are tappable
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script>
   let toastTimer;
 
@@ -1053,22 +1288,114 @@
   }
 
   function switchTab(name) {
-    ['home','portfolio','goals'].forEach(n => {
-      document.getElementById('tab-' + n).classList.remove('active','animate');
+    ['home','portfolio','goals','ai'].forEach(n => {
+      const t = document.getElementById('tab-' + n);
+      if (t) t.classList.remove('active','animate');
       const nav = document.getElementById('nav-' + n);
       if (nav) nav.classList.remove('active');
     });
+    const aiBtn = document.getElementById('nav-ai-btn');
+    if (aiBtn) aiBtn.style.outline = 'none';
     const tab = document.getElementById('tab-' + name);
+    if (!tab) return;
     tab.classList.add('active');
     requestAnimationFrame(() => tab.classList.add('animate'));
     const nav = document.getElementById('nav-' + name);
     if (nav) nav.classList.add('active');
-    tab.querySelector('.scroll') && (tab.querySelector('.scroll').scrollTop = 0);
+    if (name === 'ai' && aiBtn) aiBtn.style.outline = '2px solid #00C9A7';
+    const scrollEl = tab.querySelector('.scroll') || tab.querySelector('.ai-msg-wrap');
+    if (scrollEl) scrollEl.scrollTop = scrollEl.scrollHeight;
   }
 
-  function setPeriod(btn, dir, absVal, pct) {
+  /* ── AI chat logic ── */
+  const suggestions = [
+    {
+      q: "Analyse my portfolio for assets that have de-grown recently",
+      a: "Looking at your portfolio:\n\n📉 **HDFC Bank** is the only holding showing negative returns at −2.1% (25 shares, current value ₹44,250). This is due to recent RBI margin pressure on banks — a sector-wide issue, not specific to HDFC.\n\nAll other holdings are positive:\n• Mutual Funds: +17.4% XIRR\n• US Stocks: +12.1%\n• Gold: +8.4%\n• Indian Stocks (ex-HDFC): +11–28%\n\nNo immediate action needed. HDFC Bank is a quality long-term hold. If you want, I can compare it against a Nifty Bank benchmark."
+    },
+    {
+      q: "How can I close my home loan early?",
+      a: "Your SBI Home Loan: ₹34.2L outstanding @ 8.5% p.a., 14 years left, EMI ₹22,400/mo.\n\n3 strategies to close early:\n\n1️⃣ **Annual prepayment** — Pay ₹1L each April (post-tax season). Each ₹1L prepayment saves ~₹3.2L in interest and cuts 8 months.\n\n2️⃣ **EMI step-up** — Increase EMI by ₹3,000/mo. This alone cuts tenure by 4 years.\n\n3️⃣ **Bonus deployment** — Route 50% of annual bonuses to principal. Even ₹2L/yr closes the loan in ~9 years instead of 14.\n\nCombined: you could be debt-free by 2033 instead of 2039. Want me to model a custom prepayment plan?"
+    }
+  ];
+
+  function appendMsg(text, role) {
+    const wrap = document.getElementById('ai-msg-wrap');
+    const el = document.createElement('div');
+    el.className = 'ai-bubble ' + role;
+    el.innerHTML = text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+    wrap.appendChild(el);
+    setTimeout(() => wrap.scrollTop = wrap.scrollHeight, 50);
+    return el;
+  }
+
+  function showTyping() {
+    const wrap = document.getElementById('ai-msg-wrap');
+    const el = document.createElement('div');
+    el.className = 'ai-bubble ai ai-typing-bubble';
+    el.innerHTML = '<div class="ai-typing"><span></span><span></span><span></span></div>';
+    wrap.appendChild(el);
+    setTimeout(() => wrap.scrollTop = wrap.scrollHeight, 50);
+    return el;
+  }
+
+  function hideSuggestions() {
+    const sw = document.getElementById('ai-suggestions-wrap');
+    if (sw) sw.style.display = 'none';
+  }
+
+  function sendSuggestion(idx) {
+    hideSuggestions();
+    const s = suggestions[idx];
+    appendMsg(s.q, 'user');
+    const typing = showTyping();
+    setTimeout(() => {
+      typing.remove();
+      appendMsg(s.a, 'ai');
+    }, 1400);
+  }
+
+  let lumpsumOpen = false;
+  function toggleLumpsumInput() {
+    const iw = document.getElementById('lumpsum-input-wrap');
+    lumpsumOpen = !lumpsumOpen;
+    iw.style.display = lumpsumOpen ? 'block' : 'none';
+  }
+
+  function sendLumpsum() {
+    const val = document.getElementById('lumpsum-val').value;
+    const amt = parseFloat(val);
+    if (!amt || amt <= 0) { showToast('Enter an amount in lakhs'); return; }
+    hideSuggestions();
+    appendMsg(`I have ₹${amt}L as lumpsum — should I invest or close my home loan?`, 'user');
+    const typing = showTyping();
+    const interest = (3420000 * 0.085).toFixed(0);
+    const mfReturn = (amt * 100000 * 0.15).toFixed(0);
+    const loanSaving = Math.round(amt * 3.2);
+    const verdict = mfReturn > (amt * 100000 * 0.085) ? 'invest' : 'prepay';
+    const resp = `For ₹${amt}L:\n\n🏦 **Prepay loan:** Saves ~₹${loanSaving}L in interest over the remaining tenure. Guaranteed, risk-free return equivalent to 8.5% p.a.\n\n📈 **Invest in MFs:** At your portfolio's current XIRR of 17.4%, ₹${amt}L could grow to ~₹${(amt * Math.pow(1.15, 5)).toFixed(1)}L in 5 years (assuming 15% p.a.).\n\n✅ **My recommendation:** ${verdict === 'invest' ? `Split it — put ₹${(amt * 0.4).toFixed(1)}L toward loan prepayment and ₹${(amt * 0.6).toFixed(1)}L in equity MFs. You reduce debt stress while keeping money working.` : `At ₹${amt}L, the loan prepayment gives a better guaranteed return than low-risk investments. Consider full prepayment.`}`;
+    setTimeout(() => { typing.remove(); appendMsg(resp, 'ai'); }, 1600);
+  }
+
+  function sendAiMessage() {
+    const input = document.getElementById('ai-input');
+    const text = input.value.trim();
+    if (!text) return;
+    hideSuggestions();
+    appendMsg(text, 'user');
+    input.value = '';
+    input.style.height = 'auto';
+    const typing = showTyping();
+    setTimeout(() => {
+      typing.remove();
+      appendMsg("I'm analysing your portfolio based on that question — this feature will be fully live when connected to real data. For now, try one of the suggested questions above for a demo response.", 'ai');
+    }, 1200);
+  }
+
+  function setPeriod(btn, dir, absVal, pct, period) {
     document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('sel'));
     btn.classList.add('sel');
+    currentPeriod = period || '1M';
     const absEl = document.getElementById('nw-abs');
     const pctEl = document.getElementById('nw-pct');
     const isDown = dir === 'down';
@@ -1079,15 +1406,345 @@
     pctEl.textContent = pct;
     pctEl.style.color = color;
     pctEl.style.background = bgColor;
+    if (graphOpen) renderChart(currentPeriod);
+  }
+
+  /* ── Panel sweep (200% container → translateX -50% for panel 2) ── */
+  function slideToPanel(idx) {
+    const p = document.getElementById('al-panels');
+    p.style.transform = idx === 0 ? 'translateX(0)' : 'translateX(-50%)';
+    const ta = document.getElementById('nw-tab-a');
+    const tl = document.getElementById('nw-tab-l');
+    const taLabel = ta.querySelector('div:first-child');
+    const taVal   = ta.querySelector('div:last-child');
+    const tlLabel = tl.querySelector('div:first-child');
+    const tlVal   = tl.querySelector('div:last-child');
+    if (idx === 0) {
+      ta.style.borderBottomColor = '#00C9A7';
+      taLabel.style.color = '#00C9A7'; taVal.style.color = '#fff';
+      tl.style.borderBottomColor = 'transparent';
+      tlLabel.style.color = '#555'; tlVal.style.color = '#888';
+    } else {
+      tl.style.borderBottomColor = '#FF6060';
+      tlLabel.style.color = '#FF8888'; tlVal.style.color = '#FF7070';
+      ta.style.borderBottomColor = 'transparent';
+      taLabel.style.color = '#555'; taVal.style.color = '#888';
+    }
+  }
+
+  /* ── Net worth chart ── */
+  const chartDataMap = {
+    '1D':   { labels:['9am','11am','1pm','3pm','5pm'], data:[12.54,12.46,12.51,12.48,12.45], up:false },
+    '1W':   { labels:['Mon','Tue','Wed','Thu','Fri','Sat'], data:[12.27,12.31,12.29,12.38,12.42,12.45], up:true },
+    '1M':   { labels:['1 Apr','8','15','22','30 Apr'], data:[12.27,12.31,12.36,12.40,12.45], up:true },
+    '3M':   { labels:['Feb','Mar','Apr','May'], data:[11.83,12.08,12.24,12.45], up:true },
+    '6M':   { labels:['Dec','Jan','Feb','Mar','Apr','May'], data:[11.47,11.63,11.84,12.08,12.28,12.45], up:true },
+    '1Y':   { labels:['Jun','Aug','Oct','Dec','Feb','Apr','May'], data:[10.63,10.94,11.22,11.58,11.90,12.18,12.45], up:true },
+    'Full': { labels:['2021','2022','2023','2024','2025','2026'], data:[7.98,8.76,9.44,10.88,11.90,12.45], up:true },
+  };
+  let nwChart = null;
+  let graphOpen = false;
+  let currentPeriod = '1M';
+
+  function toggleGraph() {
+    const wrap = document.getElementById('nw-graph-wrap');
+    graphOpen = !graphOpen;
+    const icon = document.getElementById('nw-graph-icon');
+    const dots = document.getElementById('nw-graph-dots');
+    const activeColor = '#00C9A7';
+    const inactiveColor = '#333';
+    if (graphOpen) {
+      wrap.classList.add('open');
+      icon.style.stroke = activeColor;
+      dots.querySelectorAll('div').forEach(d => d.style.background = activeColor);
+      setTimeout(() => renderChart(currentPeriod), 50);
+    } else {
+      wrap.classList.remove('open');
+      icon.style.stroke = inactiveColor;
+      dots.querySelectorAll('div').forEach(d => d.style.background = inactiveColor);
+    }
+  }
+
+  function renderChart(period) {
+    const d = chartDataMap[period] || chartDataMap['1M'];
+    const canvas = document.getElementById('nw-chart');
+    const color = d.up ? '#00C9A7' : '#FF6060';
+    if (nwChart) { nwChart.destroy(); nwChart = null; }
+    if (typeof Chart === 'undefined') return;
+    const ctx = canvas.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, 0, 140);
+    grad.addColorStop(0, d.up ? 'rgba(0,201,167,0.25)' : 'rgba(255,96,96,0.25)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    nwChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: d.labels,
+        datasets: [{ data: d.data, borderColor: color, borderWidth: 2,
+          backgroundColor: grad, fill: true,
+          tension: 0.4, pointRadius: 0, pointHoverRadius: 4,
+          pointHoverBackgroundColor: color }]
+      },
+      options: {
+        animation: { duration: 500 },
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false }, tooltip: {
+          callbacks: { label: ctx => '₹' + ctx.parsed.y.toFixed(2) + 'L' }
+        }},
+        scales: {
+          x: { grid: { display: false }, ticks: { color: '#444', font: { size: 10 } }, border: { display: false } },
+          y: { display: false, grid: { display: false } }
+        }
+      }
+    });
+  }
+
+  /* ── Overlay content map ── */
+  const overlays = {
+    mf: {
+      title: 'Mutual funds',
+      subtitle: '8 funds · SIP ₹12,000/mo · XIRR 17.4%',
+      body: `
+        <div class="ov-stat-row">
+          <div class="ov-stat"><div class="ov-stat-lbl">Current value</div><div class="ov-stat-val">₹8,42,200</div></div>
+          <div class="ov-stat"><div class="ov-stat-lbl">Invested</div><div class="ov-stat-val">₹6,20,000</div></div>
+          <div class="ov-stat"><div class="ov-stat-lbl">Returns</div><div class="ov-stat-val" style="color:#00C9A7;">+₹2,22,200</div></div>
+        </div>
+        <div style="font-size:12px;color:#444;margin-bottom:10px;">Your funds</div>
+        <div class="ov-item"><div><div class="ov-item-name">Mirae Asset Large Cap</div><div class="ov-item-sub">Large cap · SIP ₹4,000/mo</div></div><div><div class="ov-item-val">₹2,14,320</div><div class="ov-item-ret" style="color:#00C9A7;">+21.4%</div></div></div>
+        <div class="ov-item"><div><div class="ov-item-name">Parag Parikh Flexi Cap</div><div class="ov-item-sub">Flexi cap · SIP ₹3,000/mo</div></div><div><div class="ov-item-val">₹1,87,440</div><div class="ov-item-ret" style="color:#00C9A7;">+19.2%</div></div></div>
+        <div class="ov-item"><div><div class="ov-item-name">SBI Small Cap</div><div class="ov-item-sub">Small cap · SIP ₹2,000/mo</div></div><div><div class="ov-item-val">₹1,42,800</div><div class="ov-item-ret" style="color:#00C9A7;">+28.6%</div></div></div>
+        <div class="ov-item"><div><div class="ov-item-name">HDFC Balanced Advantage</div><div class="ov-item-sub">Dynamic · SIP ₹3,000/mo</div></div><div><div class="ov-item-val">₹98,600</div><div class="ov-item-ret" style="color:#00C9A7;">+11.3%</div></div></div>
+        <div class="ov-item" style="border:none;"><div><div class="ov-item-name" style="color:#555;">+ 4 more funds</div></div><div style="color:#00C9A7;font-size:12px;">View all →</div></div>
+        <div class="ov-cta-row">
+          <button class="ov-cta-primary" onclick="showToast('Start new SIP →')">Add SIP</button>
+          <button class="ov-cta-secondary" onclick="showToast('Switch regular → direct funds')">Switch to direct</button>
+        </div>`,
+    },
+    eq: {
+      title: 'Indian stocks',
+      subtitle: '14 holdings across 3 brokers',
+      body: `
+        <div class="ov-stat-row">
+          <div class="ov-stat"><div class="ov-stat-lbl">Current value</div><div class="ov-stat-val">₹2,91,800</div></div>
+          <div class="ov-stat"><div class="ov-stat-lbl">Invested</div><div class="ov-stat-val">₹2,67,420</div></div>
+          <div class="ov-stat"><div class="ov-stat-lbl">P&amp;L</div><div class="ov-stat-val" style="color:#00C9A7;">+₹24,380</div></div>
+        </div>
+        <div style="font-size:12px;color:#444;margin-bottom:10px;">Top holdings</div>
+        <div class="ov-item"><div><div class="ov-item-name">Reliance Industries</div><div class="ov-item-sub">12 shares · NSE · Avg ₹2,640</div></div><div><div class="ov-item-val">₹38,400</div><div class="ov-item-ret" style="color:#00C9A7;">+14.2%</div></div></div>
+        <div class="ov-item"><div><div class="ov-item-name">HDFC Bank</div><div class="ov-item-sub">25 shares · NSE · Avg ₹1,848</div></div><div><div class="ov-item-val">₹44,250</div><div class="ov-item-ret" style="color:#FF6060;">−2.1%</div></div></div>
+        <div class="ov-item"><div><div class="ov-item-name">Infosys</div><div class="ov-item-sub">8 shares · NSE · Avg ₹2,620</div></div><div><div class="ov-item-val">₹22,640</div><div class="ov-item-ret" style="color:#00C9A7;">+7.8%</div></div></div>
+        <div class="ov-item" style="border:none;"><div><div class="ov-item-name" style="color:#555;">+ 11 more stocks</div></div><div style="color:#00C9A7;font-size:12px;">View all →</div></div>
+        <div class="ov-cta-row">
+          <button class="ov-cta-primary" onclick="showToast('Buy stocks →')">Buy stocks</button>
+          <button class="ov-cta-secondary" onclick="showToast('View full portfolio')">View all</button>
+        </div>`,
+    },
+    fd: {
+      title: 'Fixed deposits',
+      subtitle: '3 active FDs · Next maturity Jun 2025',
+      body: `
+        <div class="ov-stat-row">
+          <div class="ov-stat"><div class="ov-stat-lbl">Total value</div><div class="ov-stat-val">₹2,26,800</div></div>
+          <div class="ov-stat"><div class="ov-stat-lbl">Interest earned</div><div class="ov-stat-val" style="color:#00C9A7;">+₹23,910</div></div>
+        </div>
+        <div style="font-size:12px;color:#444;margin-bottom:10px;">Your FDs</div>
+        <div class="ov-item"><div><div class="ov-item-name">SBI FD ···4821</div><div class="ov-item-sub">Matures Jun 2025 · 7.2% p.a.</div></div><div><div class="ov-item-val">₹1,00,000</div><div class="ov-item-ret" style="color:#C8A060;">+₹14,400</div></div></div>
+        <div class="ov-item"><div><div class="ov-item-name">HDFC FD ···2204</div><div class="ov-item-sub">Matures Dec 2025 · 7.5% p.a.</div></div><div><div class="ov-item-val">₹1,26,800</div><div class="ov-item-ret" style="color:#C8A060;">+₹9,510</div></div></div>
+        <div style="background:#1A1200;border:0.5px solid #3A2A00;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:12px;color:#E8C060;">⚠ SBI FD matures in 12 days — renew or withdraw?</div>
+        <div class="ov-cta-row">
+          <button class="ov-cta-primary" onclick="showToast('Book a new FD →')">Book new FD</button>
+          <button class="ov-cta-secondary" onclick="showToast('Renew SBI FD ···4821')">Renew SBI FD</button>
+        </div>`,
+    },
+    us: {
+      title: 'US stocks',
+      subtitle: '5 holdings · $1,540 · ₹1,29,400',
+      body: `
+        <div class="ov-stat-row">
+          <div class="ov-stat"><div class="ov-stat-lbl">Current value</div><div class="ov-stat-val">₹1,29,400</div></div>
+          <div class="ov-stat"><div class="ov-stat-lbl">Invested</div><div class="ov-stat-val">₹1,15,500</div></div>
+          <div class="ov-stat"><div class="ov-stat-lbl">Returns</div><div class="ov-stat-val" style="color:#00C9A7;">+12.1%</div></div>
+        </div>
+        <div style="font-size:12px;color:#444;margin-bottom:10px;">Holdings</div>
+        <div class="ov-item"><div><div class="ov-item-name">Apple (AAPL)</div><div class="ov-item-sub">2 shares · $214.80</div></div><div><div class="ov-item-val">₹35,900</div><div class="ov-item-ret" style="color:#00C9A7;">+18.2%</div></div></div>
+        <div class="ov-item"><div><div class="ov-item-name">Microsoft (MSFT)</div><div class="ov-item-sub">1 share · $415.20</div></div><div><div class="ov-item-val">₹34,800</div><div class="ov-item-ret" style="color:#00C9A7;">+11.4%</div></div></div>
+        <div class="ov-item"><div><div class="ov-item-name">NVIDIA (NVDA)</div><div class="ov-item-sub">1 share · $138.60</div></div><div><div class="ov-item-val">₹11,620</div><div class="ov-item-ret" style="color:#00C9A7;">+32.7%</div></div></div>
+        <div class="ov-cta-row">
+          <button class="ov-cta-primary" onclick="showToast('Invest in US stocks →')">Invest more</button>
+          <button class="ov-cta-secondary" onclick="showToast('Add funds to US wallet')">Add funds</button>
+        </div>`,
+    },
+    gold: {
+      title: 'Gold',
+      subtitle: 'SGB + Digital gold · 14.2g equivalent',
+      body: `
+        <div class="ov-stat-row">
+          <div class="ov-stat"><div class="ov-stat-lbl">Current value</div><div class="ov-stat-val">₹81,000</div></div>
+          <div class="ov-stat"><div class="ov-stat-lbl">Invested</div><div class="ov-stat-val">₹74,700</div></div>
+          <div class="ov-stat"><div class="ov-stat-lbl">Returns</div><div class="ov-stat-val" style="color:#00C9A7;">+8.4%</div></div>
+        </div>
+        <div class="ov-item"><div><div class="ov-item-name">Sovereign Gold Bond</div><div class="ov-item-sub">10g · Matures 2027 · 2.5% interest p.a.</div></div><div><div class="ov-item-val">₹57,000</div><div class="ov-item-ret" style="color:#FF8888;">Tax-free on maturity</div></div></div>
+        <div class="ov-item"><div><div class="ov-item-name">Digital gold</div><div class="ov-item-sub">4.2g · MMTC-PAMP</div></div><div><div class="ov-item-val">₹24,000</div><div class="ov-item-ret" style="color:#C8A060;">Anytime withdrawal</div></div></div>
+        <div class="ov-cta-row">
+          <button class="ov-cta-primary" onclick="showToast('Buy digital gold →')">Buy gold</button>
+          <button class="ov-cta-secondary" onclick="showToast('SGB investment options')">Buy SGB</button>
+        </div>`,
+    },
+    loan: {
+      title: 'SBI Home Loan',
+      subtitle: '8.5% p.a. · ₹22,400 EMI · 14 years left',
+      body: `
+        <div class="ov-stat-row">
+          <div class="ov-stat"><div class="ov-stat-lbl">Outstanding</div><div class="ov-stat-val" style="color:#FF7070;">₹34,20,000</div></div>
+          <div class="ov-stat"><div class="ov-stat-lbl">EMI</div><div class="ov-stat-val">₹22,400</div></div>
+          <div class="ov-stat"><div class="ov-stat-lbl">Rate</div><div class="ov-stat-val">8.5%</div></div>
+        </div>
+        <div style="font-size:12px;color:#444;margin-bottom:8px;">Loan breakdown</div>
+        <div class="ov-item"><div class="ov-item-name">Total paid so far</div><div class="ov-item-val">₹12,80,000</div></div>
+        <div class="ov-item"><div><div class="ov-item-name">Principal paid</div><div class="ov-item-sub">Out of ₹40,00,000 original loan</div></div><div class="ov-item-val">₹5,80,000</div></div>
+        <div class="ov-item"><div><div class="ov-item-name">Interest paid</div><div class="ov-item-sub">Cost of borrowing so far</div></div><div class="ov-item-val" style="color:#FF8888;">₹7,00,000</div></div>
+        <div class="ov-item"><div><div class="ov-item-name">Remaining tenure</div></div><div class="ov-item-val">168 months</div></div>
+        <div style="background:#091A14;border:0.5px solid #00503A;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:12px;color:#2A8A70;">💡 Prepaying ₹1L now saves ₹3.2L in interest and cuts 8 months off your loan.</div>
+        <div class="ov-cta-row">
+          <button class="ov-cta-primary" onclick="showToast('Make EMI payment →')">Pay EMI</button>
+          <button class="ov-cta-secondary" onclick="showToast('Prepay principal →')">Prepay ₹1L</button>
+        </div>`,
+    },
+    alloc: {
+      title: 'Asset allocation',
+      subtitle: 'How your ₹16.2L is distributed',
+      body: `
+        <!-- Allocation bar -->
+        <div style="height:12px;border-radius:99px;display:flex;gap:2px;overflow:hidden;margin-bottom:16px;">
+          <div style="width:52%;background:#00C9A7;border-radius:2px;"></div>
+          <div style="width:18%;background:#4CD964;border-radius:2px;"></div>
+          <div style="width:14%;background:#C8A060;border-radius:2px;"></div>
+          <div style="width:9%;background:#9B6BCC;border-radius:2px;"></div>
+          <div style="width:5%;background:#FF8888;border-radius:2px;"></div>
+          <div style="width:2%;background:#3a3a3a;border-radius:2px;"></div>
+        </div>
+        <!-- Allocation rows -->
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:10px;height:10px;border-radius:50%;background:#00C9A7;flex-shrink:0;"></div>
+            <div style="flex:1;font-size:13px;color:#ddd;">Mutual funds</div>
+            <div style="width:80px;height:5px;background:#1e1e1e;border-radius:99px;overflow:hidden;"><div style="height:100%;width:52%;background:#00C9A7;border-radius:99px;"></div></div>
+            <div style="font-size:12px;font-weight:500;color:#ccc;width:32px;text-align:right;">52%</div>
+            <div style="font-size:12px;color:#444;width:54px;text-align:right;">₹8.42L</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:10px;height:10px;border-radius:50%;background:#4CD964;flex-shrink:0;"></div>
+            <div style="flex:1;font-size:13px;color:#ddd;">Equity</div>
+            <div style="width:80px;height:5px;background:#1e1e1e;border-radius:99px;overflow:hidden;"><div style="height:100%;width:18%;background:#4CD964;border-radius:99px;"></div></div>
+            <div style="font-size:12px;font-weight:500;color:#ccc;width:32px;text-align:right;">18%</div>
+            <div style="font-size:12px;color:#444;width:54px;text-align:right;">₹2.92L</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:10px;height:10px;border-radius:50%;background:#C8A060;flex-shrink:0;"></div>
+            <div style="flex:1;font-size:13px;color:#ddd;">Fixed deposits</div>
+            <div style="width:80px;height:5px;background:#1e1e1e;border-radius:99px;overflow:hidden;"><div style="height:100%;width:14%;background:#C8A060;border-radius:99px;"></div></div>
+            <div style="font-size:12px;font-weight:500;color:#ccc;width:32px;text-align:right;">14%</div>
+            <div style="font-size:12px;color:#444;width:54px;text-align:right;">₹2.27L</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:10px;height:10px;border-radius:50%;background:#9B6BCC;flex-shrink:0;"></div>
+            <div style="flex:1;font-size:13px;color:#ddd;">International</div>
+            <div style="width:80px;height:5px;background:#1e1e1e;border-radius:99px;overflow:hidden;"><div style="height:100%;width:9%;background:#9B6BCC;border-radius:99px;"></div></div>
+            <div style="font-size:12px;font-weight:500;color:#ccc;width:32px;text-align:right;">9%</div>
+            <div style="font-size:12px;color:#444;width:54px;text-align:right;">₹1.29L</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:10px;height:10px;border-radius:50%;background:#FF8888;flex-shrink:0;"></div>
+            <div style="flex:1;font-size:13px;color:#ddd;">Gold</div>
+            <div style="width:80px;height:5px;background:#1e1e1e;border-radius:99px;overflow:hidden;"><div style="height:100%;width:5%;background:#FF8888;border-radius:99px;"></div></div>
+            <div style="font-size:12px;font-weight:500;color:#ccc;width:32px;text-align:right;">5%</div>
+            <div style="font-size:12px;color:#444;width:54px;text-align:right;">₹0.81L</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:10px;height:10px;border-radius:50%;background:#3a3a3a;flex-shrink:0;"></div>
+            <div style="flex:1;font-size:13px;color:#ddd;">Cash</div>
+            <div style="width:80px;height:5px;background:#1e1e1e;border-radius:99px;overflow:hidden;"><div style="height:100%;width:2%;background:#3a3a3a;border-radius:99px;"></div></div>
+            <div style="font-size:12px;font-weight:500;color:#ccc;width:32px;text-align:right;">2%</div>
+            <div style="font-size:12px;color:#444;width:54px;text-align:right;">₹0.49L</div>
+          </div>
+        </div>
+        <!-- Risk breakdown -->
+        <div style="background:#111;border-radius:14px;padding:14px;margin-bottom:14px;">
+          <div style="font-size:12px;color:#444;margin-bottom:10px;">Risk profile</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="font-size:12px;color:#FF8888;width:64px;">High</div>
+              <div style="flex:1;height:6px;background:#1e1e1e;border-radius:99px;overflow:hidden;"><div style="height:100%;width:53%;background:#FF7070;border-radius:99px;"></div></div>
+              <div style="font-size:12px;font-weight:500;color:#ccc;">53%</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="font-size:12px;color:#C8A060;width:64px;">Moderate</div>
+              <div style="flex:1;height:6px;background:#1e1e1e;border-radius:99px;overflow:hidden;"><div style="height:100%;width:3%;background:#C8A060;border-radius:99px;"></div></div>
+              <div style="font-size:12px;font-weight:500;color:#ccc;">3%</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div style="font-size:12px;color:#6699FF;width:64px;">Low</div>
+              <div style="flex:1;height:6px;background:#1e1e1e;border-radius:99px;overflow:hidden;"><div style="height:100%;width:44%;background:#5577DD;border-radius:99px;"></div></div>
+              <div style="font-size:12px;font-weight:500;color:#ccc;">44%</div>
+            </div>
+          </div>
+        </div>
+        <!-- Rebalance nudge -->
+        <div style="background:#1A1200;border:0.5px solid #3A2A00;border-radius:12px;padding:12px 14px;margin-bottom:4px;">
+          <div style="font-size:12px;font-weight:500;color:#E8C060;margin-bottom:4px;">Rebalance suggested</div>
+          <div style="font-size:12px;color:#7a6020;line-height:1.5;">Your equity is at 53% against a 60% target. Moving ₹40,000 from FDs to equity would bring you back on track.</div>
+        </div>
+        <div class="ov-cta-row">
+          <button class="ov-cta-primary" onclick="showToast('Rebalancing guide →')">Rebalance now</button>
+          <button class="ov-cta-secondary" onclick="showToast('Edit target allocation')">Edit targets</button>
+        </div>`,
+    },
+    cc: {
+      title: 'Credit cards',
+      subtitle: '2 cards · HDFC Neu Plus + Axis Ace',
+      body: `
+        <div class="ov-stat-row">
+          <div class="ov-stat"><div class="ov-stat-lbl">Total due</div><div class="ov-stat-val" style="color:#FF7070;">₹4,684</div></div>
+          <div class="ov-stat"><div class="ov-stat-lbl">Credit limit</div><div class="ov-stat-val">₹4,00,000</div></div>
+          <div class="ov-stat"><div class="ov-stat-lbl">Utilisation</div><div class="ov-stat-val" style="color:#00C9A7;">1.2%</div></div>
+        </div>
+        <div style="font-size:12px;color:#444;margin-bottom:10px;">Your cards</div>
+        <div class="ov-item"><div><div class="ov-item-name">HDFC Tata Neu Plus ···5008</div><div class="ov-item-sub">Due Jun 5 · Min ₹478</div></div><div><div class="ov-item-val" style="color:#FF7070;">₹4,782</div><div class="ov-item-ret" style="color:#FF8888;">6 days left</div></div></div>
+        <div class="ov-item"><div><div class="ov-item-name">Axis Ace ···2241</div><div class="ov-item-sub">Due Jun 18 · No outstanding</div></div><div><div class="ov-item-val" style="color:#00C9A7;">₹0</div><div class="ov-item-ret" style="color:#555;">All clear</div></div></div>
+        <div style="background:#1A0808;border:0.5px solid #3a1a1a;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:12px;color:#FF8888;">⚠ Pay full amount to avoid 42% interest on outstanding balance.</div>
+        <div class="ov-cta-row">
+          <button class="ov-cta-primary" onclick="showToast('Pay ₹4,782 now →')">Pay ₹4,782</button>
+          <button class="ov-cta-danger" onclick="showToast('Pay minimum ₹478')">Pay minimum</button>
+        </div>`,
+    },
+  };
+
+  function openOverlay(key) {
+    const d = overlays[key];
+    if (!d) return;
+    document.getElementById('ov-title').textContent = d.title;
+    document.getElementById('ov-subtitle').textContent = d.subtitle;
+    document.getElementById('ov-body').innerHTML = d.body;
+    document.getElementById('ov-backdrop').classList.add('open');
+    document.getElementById('ov-sheet').classList.add('open');
+  }
+  function closeOverlay() {
+    document.getElementById('ov-backdrop').classList.remove('open');
+    document.getElementById('ov-sheet').classList.remove('open');
   }
 
   let hidden = false;
   function toggleHide() {
     hidden = !hidden;
     const mask = '₹ ••••••';
-    document.getElementById('nw-val').textContent  = hidden ? mask : '₹12,45,316';
-    document.getElementById('nw-abs').textContent  = hidden ? '——' : document.getElementById('nw-abs').dataset.val || '+₹18,420';
-    document.getElementById('nw-pct').textContent  = hidden ? '—' : document.getElementById('nw-pct').dataset.val || '+1.5%';
+    document.getElementById('nw-val').textContent = hidden ? mask : '₹12,45,316';
+    document.getElementById('nw-abs').textContent = hidden ? '——' : '+₹18,420';
+    document.getElementById('nw-pct').textContent = hidden ? '—' : '+1.5%';
+    const eye = document.getElementById('eye-icon');
+    eye.style.stroke = hidden ? '#00C9A7' : '#555';
+    eye.innerHTML = hidden
+      ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>'
+      : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
   }
 
   function showDatePicker() {
